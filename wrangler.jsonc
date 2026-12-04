@@ -1,0 +1,44 @@
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"main": ".open-next/worker.js",
+	"name": "humaqureshinovels",
+	"compatibility_date": "2025-09-01",
+	"compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+	"assets": {
+		"directory": ".open-next/assets",
+		"binding": "ASSETS"
+	},
+	"services": [
+		{
+			// Self-reference service binding, the service name must match the worker name
+			// see https://opennext.js.org/cloudflare/caching
+			"binding": "WORKER_SELF_REFERENCE",
+			"service": "humaqureshinovels"
+		}
+	],
+	"kv_namespaces": [
+		{
+			// Replaces @vercel/kv for the /api/live-users visitor counter.
+			// PLACEHOLDER id for local preview only. Before real deploy run:
+			//   npx wrangler kv namespace create LIVE_USERS
+			// and replace this id with the one it prints (free tier, no card).
+			"binding": "LIVE_USERS",
+			"id": "2db5720d57db45a6b043e687323c29a7"
+		},
+		{
+			// OpenNext ISR incremental cache. PLACEHOLDER id for local
+			// preview only. Before real deploy run:
+			//   npx wrangler kv namespace create NEXT_INC_CACHE_KV
+			// and replace this id (free tier, no card).
+			"binding": "NEXT_INC_CACHE_KV",
+			"id": "b0ec1ca5913c410680e493e418b7642d"
+		}
+	]
+,
+	"vars": {
+		"NEXT_PUBLIC_SANITY_PROJECT_ID": "92mgyrwt",
+		"NEXT_PUBLIC_SANITY_DATASET": "production",
+		"NEXT_PUBLIC_SANITY_API_VERSION": "2025-06-12",
+		"NEXT_PUBLIC_ADSENSE_PUBLISHER_ID": "ca-pub-9826860279589874"
+	}
+}
