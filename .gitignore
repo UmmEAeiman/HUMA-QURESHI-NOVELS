@@ -51,3 +51,4 @@ tmp-*.js
 
 # local docs
 docs/constitution.md
+.npm-cache/
