@@ -503,27 +503,38 @@ async function GenreSection() {
     <section id="genres" className="py-12">
       <Container size="wide">
         <SectionHeading eyebrow="Explore" title="Explore by Genre" />
-        <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-8 grid grid-cols-2 gap-5 sm:grid-cols-3 lg:grid-cols-4">
           {genreCards.map((g: any, i: number) => (
             <Link
               key={i}
               href={`/novel?genre=${encodeURIComponent(g.genrename || "")}`}
-              className="group flex items-center gap-3 rounded-2xl border border-line bg-surface p-4 transition-all duration-300 hover:-translate-y-0.5 hover:border-brand hover:shadow-lg"
+              className="group flex flex-col overflow-hidden rounded-3xl border border-line bg-surface shadow-[0_2px_12px_rgba(41,40,36,0.06)] transition-all duration-300 hover:-translate-y-1.5 hover:border-gold/50 hover:shadow-[0_22px_44px_-22px_rgba(164,135,80,0.6)]"
             >
               {g.genrecardimageurl ? (
-                // eslint-disable-next-line @next/next/no-img-element
-                <img
-                  src={g.genrecardimageurl}
-                  alt={`${g.genrename} Urdu novels`}
-                  className="h-14 w-14 shrink-0 rounded-xl object-cover"
-                  loading="lazy"
-                />
+                <div className="relative aspect-[5/6] w-full overflow-hidden">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={g.genrecardimageurl}
+                    alt={`${g.genrename} Urdu novels`}
+                    className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                    loading="lazy"
+                  />
+                  <div
+                    aria-hidden="true"
+                    className="absolute inset-0 bg-gradient-to-t from-brand-deep/85 via-brand-deep/5 to-transparent"
+                  />
+                </div>
               ) : (
-                <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl bg-gold/15 text-2xl font-extrabold text-brand">
-                  {g.genrename?.charAt(0) || "?"}
-                </span>
+                <div
+                  aria-hidden="true"
+                  className="hero-pattern relative flex aspect-[5/6] w-full items-center justify-center overflow-hidden bg-brand-deep"
+                >
+                  <span className="font-display text-4xl font-extrabold text-gold/70">
+                    {g.genrename?.charAt(0) || "?"}
+                  </span>
+                </div>
               )}
-              <span className="flex min-w-0 flex-col">
+              <span className="flex min-w-0 flex-col gap-1 px-4 py-3.5">
                 <span className="font-extrabold text-brand group-hover:underline">
                   {g.genrename}
                 </span>
