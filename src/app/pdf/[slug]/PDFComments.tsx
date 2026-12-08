@@ -8,7 +8,7 @@ import Comment from "@/app/components/novelPage/Comment";
 type CommentItem = { _id: string; name: string; comment: string; _createdAt: string };
 
 export default function PDFComments({ pdfId, initialComments }: { pdfId: string; initialComments: CommentItem[] }) {
-  const [comments] = useState<CommentItem[]>(initialComments || []);
+  const [comments, setComments] = useState<CommentItem[]>(initialComments || []);
   const [commentName, setCommentName] = useState("");
   const [commentText, setCommentText] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -25,10 +25,11 @@ export default function PDFComments({ pdfId, initialComments }: { pdfId: string;
     if (!commentName.trim() || !commentText.trim() || isSubmitting) return;
     setIsSubmitting(true);
     try {
-      await addCommentAction(pdfId, commentName.trim(), commentText.trim());
+      const posted = await addCommentAction(pdfId, commentName.trim(), commentText.trim());
+      setComments((prev: any[]) => [...prev, { _id: posted._id, name: commentName.trim(), comment: commentText.trim(), _createdAt: new Date().toISOString() }]);
       setCommentName("");
       setCommentText("");
-      alert("Thank you! Your comment has been submitted and will appear after review.");
+      alert("Thank you! Your comment has been posted.");
     } catch (err) {
       console.error("Comment submission failed:", err);
       alert("Sorry, your comment could not be posted. Please try again.");
