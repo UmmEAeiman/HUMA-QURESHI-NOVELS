@@ -20,8 +20,8 @@ export async function addCommentAction(novelId: string, name: string, commentTex
     .append("comment", [{ _type: "reference", _ref: newComment._id }])
     .commit();
 
-  revalidateTag("episodes");
-  revalidateTag("novels");
+  revalidateTag("episodes", "max");
+  revalidateTag("novels", "max");
 
   return newComment;
 }
