@@ -788,7 +788,7 @@ export const NOVEL_EXTRAS: Record<string, any> = {
         "answer": "Mustafa and Samrah love each other deeply, until Samrah's brother kills Mustafa's brother and turns their bond into a wound between two families. When blood money is demanded, Samrah insists on being given to Mustafa herself, while grief, blame and family hatred stand in their way. It is a story of love tested by revenge, sacrifice and the courage to forgive."
       }
     ],
-    "numberofchapters": 50,
+    "numberofchapters": 35,
     "featured": true,
     "relatedSlugs": [
       "dhoop-chaoon-sa-harjai-complete-urdu-novel-pdf",
@@ -1567,7 +1567,7 @@ export const NOVEL_EXTRAS: Record<string, any> = {
         "answer": "Yes, a complete PDF edition of Mohabbat Bazi-e-Aakhir is available free in our PDF library as Mohabbat Bazi-e-Aakhir PDF. You can also read every episode online on this page."
       }
     ],
-    "numberofchapters": 18,
+    "numberofchapters": 26,
     "featured": true,
     "relatedSlugs": [
       "ghayal-episodc-novel",
