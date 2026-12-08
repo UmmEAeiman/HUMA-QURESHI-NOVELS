@@ -175,7 +175,7 @@ export default async function HomePage() {
     `{
       "novels": count(*[_type == "novelparent" && defined(novelreleasedate) && novelreleasedate <= now() && writer->writername == "Huma Qureshi"]),
       "pdfs": count(*[_type == "pdf" && defined(pdfreleasedate) && pdfreleasedate <= now() && writer->writername == "Huma Qureshi"]),
-      "genres": count(*[_type == "genre"])
+      "genres": count(*[_type == "genre" && count(*[_type in ["novelparent","pdf"] && references(^._id)]) > 0])
     }`
   );
 
@@ -493,9 +493,10 @@ export default async function HomePage() {
 }
 
 async function GenreSection() {
-  const genreCards = await client.fetch<any[]>(
+  const genreCardsAll = await client.fetch<any[]>(
     `*[_type == "genre"] | order(genrename asc) { genrename, genreslug, genrecardimageurl, "count": count(*[_type in ["novelparent","pdf"] && references(^._id)]) }`
   );
+  const genreCards = (genreCardsAll || []).filter((g: any) => (g.count || 0) > 0);
   if (!genreCards || genreCards.length === 0) return null;
 
   return (
