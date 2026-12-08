@@ -49,18 +49,18 @@ export default function AboutAuthor({ image }: { image: string }) {
         </h2>
 
         <p className="leading-8 font-medium text-muted">
-          I am <span className="font-bold text-brand">Huma Qureshi</span>, a Pakistani Urdu writer
-          and novelist. Although I occasionally write under my real name, Aiman Qureshi, I publish
-          primarily under my pen name, a tribute to my mother, who shaped my love for literature. I
-          began writing five years ago and have since authored ten full-length Urdu novels and ten
-          short novels and afsanas, along with pieces published on Amazon Kindle, including
-          collaborative and ghost-written projects.
+          <span className="font-bold text-brand">Huma Qureshi</span> is the pen name of Aiman
+          Qureshi, chosen as a tribute to her mother, who shaped her love for literature. Five
+          years of writing later, her shelf holds long episodic novels, short stories and
+          afsanas, along with pieces published on Amazon Kindle and collaborative ghost-written
+          projects.
         </p>
 
         <p className="leading-8 font-medium text-muted">
-          My stories explore the many shades of human relationships — love, betrayal, sacrifice and
-          resilience — with a strong focus on women-centric narratives and realistic, thought-provoking
-          themes.
+          Her fiction returns again and again to women under pressure: brides trapped in forced
+          marriages, reporters who refuse to stay silent, daughters carrying the weight of family
+          honour. Love, betrayal, sacrifice and resilience run through every story, told in the
+          Urdu her readers speak at home.
         </p>
 
         <div className="pt-1">
