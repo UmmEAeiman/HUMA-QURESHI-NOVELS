@@ -1420,7 +1420,7 @@ export const NOVEL_EXTRAS: Record<string, any> = {
     },
     "tagline": "A fearless reporter walks straight into the gangster's den.",
     "language": "Urdu",
-    "novelstatus": "Ongoing",
+    "novelstatus": "Completed",
     "shortdescription": "Mohabbat Bazi-e-Aakhir is a thriller Urdu novel about Tiger, a notorious gangster, and Aqsa, a brave reporter who dares to name him on live television. Crime, an escaped prisoner, police pressure and a forced nikah at gunpoint turn their clash into a gripping battle of wits.",
     "seotitle": "Mohabbat Bazi-e-Aakhir Urdu Thriller Novel",
     "seodescription": "Read Mohabbat Bazi-e-Aakhir online, Huma Qureshi's thriller Urdu novel of gangster Tiger and fearless reporter Aqsa, crime, betrayal and suspense.",
