@@ -49,7 +49,7 @@ export default function NovelPageClient({ novel: initialNovel, episodes: initial
   const [hasMore, setHasMore] = useState(initialHasMore);
   const [page, setPage] = useState(1);
   const [loadingMore, setLoadingMore] = useState(false);
-  const [comments] = useState<CommentItem[]>(initialNovel.comment || []);
+  const [comments, setComments] = useState<CommentItem[]>(initialNovel.comment || []);
   const [commentName, setCommentName] = useState("");
   const [commentText, setCommentText] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -99,9 +99,10 @@ export default function NovelPageClient({ novel: initialNovel, episodes: initial
     if (!commentName.trim() || !commentText.trim() || isSubmitting) return;
     setIsSubmitting(true);
     try {
-      await addCommentAction(novel._id, commentName.trim(), commentText.trim());
+      const posted = await addCommentAction(novel._id, commentName.trim(), commentText.trim());
+      setComments((prev: any[]) => [...prev, { _id: posted._id, name: commentName.trim(), comment: commentText.trim(), _createdAt: new Date().toISOString() }]);
       setCommentName(""); setCommentText("");
-      alert("Thank you! Your comment has been submitted and will appear after review.");
+      alert("Thank you! Your comment has been posted.");
     } catch (err) {
       console.error("Comment submission failed:", err);
       alert("Sorry, your comment could not be posted. Please try again.");
