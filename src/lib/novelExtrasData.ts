@@ -1901,5 +1901,157 @@ export const NOVEL_EXTRAS: Record<string, any> = {
       "ghayal-episodc-novel",
       "mera-harjai-second-marriage-based"
     ]
-  }
+  },
+  "rooh-e-tilismat-complete-urdu-novel": {
+        "titleLocalized": {
+            "ur": "روحِ طلسمات",
+            "en": "Rooh-e-Tilismat"
+        },
+        "tagline": "A princess of earth, a prince of tilism, and a love that must break an ancient spell.",
+        "language": "Urdu",
+        "novelstatus": "Ongoing",
+        "shortdescription": "Princess Bela dreams of a stranger who promises to take her to his world. Rooh-e-Tilismat is a complete fantasy Urdu romance by Huma Qureshi, where Prince Azmair waits across an enchanted realm for the earth-born princess who can break his kingdom's spell.",
+        "seotitle": "Rooh-e-Tilismat Urdu Novel by Huma Qureshi",
+        "seodescription": "Read Rooh-e-Tilismat, a complete fantasy Urdu novel by Huma Qureshi about Princess Bela, Prince Azmair, a magical kingdom and a love bound by an ancient tilism.",
+        "contentwarning": "Contains fantasy themes, royal court intrigue, emotional separation and scenes of danger within a magical world. Suitable for general readers who enjoy fantasy romance.",
+        "onlinereadingintro": "Read Rooh-e-Tilismat online in Urdu, complete in 10 episodes. A new episode is published every day from 9 December 2026, so start from Episode 1 and follow Princess Bela from her first strange dream to the heart of the tilism.",
+        "characterintro": "اس کہانی کے مرکزی کردار شہزادی بیلا اور شہزادہ آزمائیر ہیں۔ بیلا زمین زادی شہزادی ہے جس کے خواب اسے ایک انجان دنیا کی طرف بلاتے ہیں، جبکہ آزمائیر طلسم زدہ سلطنت کا شہزادہ ہے جو برسوں سے اس کی آمد کا منتظر ہے۔ میسم صاحب، شہزادی ایانا، بادشاہ اور ملکہ کہانی کے اہم معاون کردار ہیں۔",
+        "readerhighlightintro": "A dream that feels too real, a prince waiting across two worlds, and a spell that demands a price: Rooh-e-Tilismat blends royal romance with pure fantasy.",
+        "readingtime": "About 2 hours 10 minutes (25,658 words)",
+        "lastupdated": "2026-12-09",
+        "coverImageAlt": "Rooh-e-Tilismat Urdu novel cover by Huma Qureshi",
+        "summary": {
+            "ur": "شہزادی بیلا ہر رات ایک انجان آواز سنتی ہے جو اسے اپنی دنیا میں لے جانے کا وعدہ کرتی ہے۔ دوسری طرف طلسم زدہ سلطنت کا شہزادہ آزمائیر برسوں سے اس زمین زادی شہزادی کا منتظر ہے جس کی آمد اس کی سلطنت کا طلسم توڑ سکتی ہے۔ جب بیلا اس جادوئی دنیا میں قدم رکھتی ہے تو محبت اور طلسم کا قانون آمنے سامنے آ جاتے ہیں۔",
+            "en": "Princess Bela hears a stranger's voice in her dreams, promising to take her to his world. Across the veil of magic, Prince Azmair waits for the earth-born princess whose arrival can break the spell over his kingdom. When Bela enters his world, love collides with the law of the tilism."
+        },
+        "storyIntroduction": {
+            "ur": "سنگلاخ پہاڑوں کے دامن میں سبز محل کے باغ میں شہزادی بیلا کی زندگی بظاہر پرسکون تھی، مگر اس کی راتیں عجیب خوابوں سے بھری تھیں۔ خواب میں ایک انجان آواز اسے پکارتی اور کہتی کہ وہ بہت جلد اسے اپنی دنیا میں لے جائے گا۔ بیلا اس خواب سے خوفزدہ بھی تھی اور اس کی طرف کھنچتی بھی تھی۔ دوسری طرف ایک طلسم زدہ سلطنت میں شہزادہ آزمائیر برسوں سے اس لمحے کا منتظر تھا جب زمین زادی شہزادی اس کی دنیا میں آئے گی اور اس کی سلطنت پر چھایا طلسم ٹوٹے گا۔ جب بیلا واقعی اس جادوئی دنیا میں پہنچتی ہے تو اسے معلوم ہوتا ہے کہ اس دنیا کے قانون عجیب اور بے رحم ہیں، اور یہاں محبت کی قیمت بھی ادا کرنی پڑتی ہے۔ کیا بیلا اپنے بابا سے دوبارہ مل سکے گی؟ کیا آزمائیر کی محبت طلسم کے قانون کو شکست دے سکے گی؟ روحِ طلسمات اسی سوال کا جواب تلاش کرتی ہے۔",
+            "en": "In the green palace at the foot of rugged mountains, Princess Bela's life looks peaceful, yet her nights are filled with strange dreams. A voice calls to her and promises to take her to his world very soon. Bela fears the dream, and yet she is drawn to it. Across the veil of magic, in a kingdom bound by tilism, Prince Azmair has waited years for the earth-born princess whose arrival can break the spell over his realm. When Bela truly steps into his world, she learns that its laws are strange and merciless, and that even love must pay a price here. Will Bela ever meet her father again? Can Azmair's love defeat the law of the tilism? Rooh-e-Tilismat searches for that answer."
+        },
+        "aboutNovelUr": "روحِ طلسمات ہما قریشی کا مکمل افسانوی ناول ہے جو شہزادی بیلا اور شہزادہ آزمائیر کی محبت کی داستان بیان کرتا ہے۔ یہ ناول ان قارئین کے لیے ہے جو شاہی محلات، جادوئی دنیاؤں اور تقدیر سے لڑتی محبت کی کہانیاں پسند کرتے ہیں۔ ناول کل دس قسطوں میں مکمل ہے اور ہر قسط روزانہ شائع ہوتی ہے۔",
+        "importantNote": "Rooh-e-Tilismat is a work of fantasy fiction. All characters, kingdoms and magical events in this novel are imaginary.",
+        "characters": [
+            {
+                "nameUr": "شہزادی بیلا",
+                "nameEn": "Princess Bela",
+                "role": "Heroine",
+                "introductionUr": "بیلا سبز محل کی شہزادی ہے جو گلگت بلتستان کے پہاڑوں کے دامن میں رہتی ہے۔ عجیب خواب اسے ایک انجان دنیا کی طرف بلاتے ہیں۔ وہ خوف اور تجسس کے درمیان اس جادوئی دنیا میں قدم رکھتی ہے جہاں اس کی بہادری اور محبت آزمائی جاتی ہے۔",
+                "introductionEn": "Bela is the princess of the green palace in the mountains of Gilgit Baltistan. Strange dreams call her toward an unknown world. Between fear and curiosity she steps into that magical realm, where her courage and her love are put to the test."
+            },
+            {
+                "nameUr": "آزمائیر",
+                "nameEn": "Azmair",
+                "role": "Hero",
+                "introductionUr": "آزمائیر طلسم زدہ سلطنت کا شہزادہ ہے جو برسوں سے زمین زادی شہزادی کی آمد کا منتظر ہے۔ اس کی محبت اور وفاداری کہانی کا محور ہے، اور وہ بیلا کی حفاظت کے لیے طلسم کے قانون سے ٹکرانے کو تیار ہے۔",
+                "introductionEn": "Azmair is the prince of the tilism-bound kingdom who has waited years for the earth-born princess. His love and devotion form the heart of the story, and he is ready to defy the law of the tilism to protect Bela."
+            },
+            {
+                "nameUr": "میسم صاحب",
+                "nameEn": "Meesam Sahab",
+                "role": "Bela's Father",
+                "introductionUr": "میسم صاحب بیلا کے والد ہیں جن کی محبت اور فکر بیلا کی زندگی کا سہارا ہے۔ بیلا کی جدائی ان کے لیے سب سے بڑا امتحان بنتی ہے۔",
+                "introductionEn": "Meesam Sahab is Bela's father, whose love and concern are the anchor of her life. Her separation becomes his greatest trial."
+            },
+            {
+                "nameUr": "شہزادی ایانا",
+                "nameEn": "Princess Ayana",
+                "role": "Supporting Character",
+                "introductionUr": "شہزادی ایانا شاہی خاندان کی اہم فرد ہے جس کی موجودگی محل کی سیاست اور کہانی کے موڑ میں اہم کردار ادا کرتی ہے۔",
+                "introductionEn": "Princess Ayana is an important member of the royal family whose presence shapes the palace politics and the turns of the story."
+            },
+            {
+                "nameUr": "بادشاہ",
+                "nameEn": "The King",
+                "role": "Supporting Character",
+                "introductionUr": "بادشاہ طلسم زدہ سلطنت کا حکمران ہے جس کے فیصلے سلطنت اور بیلا کی تقدیر پر اثر ڈالتے ہیں۔",
+                "introductionEn": "The King rules the tilism-bound kingdom, and his decisions shape both the realm and Bela's fate."
+            },
+            {
+                "nameUr": "ملکہ",
+                "nameEn": "The Queen",
+                "role": "Supporting Character",
+                "introductionUr": "ملکہ شاہی محل کی باوقار شخصیت ہے جس کی غیر موجودگی اور موجودگی دونوں کہانی میں معنی رکھتی ہیں۔",
+                "introductionEn": "The Queen is the dignified figure of the royal palace whose presence and absence both carry meaning in the story."
+            }
+        ],
+        "readerhighlights": [
+            {
+                "title": "A Dream Too Real",
+                "description": "Bela's nightly dream of a stranger who promises to take her to his world opens the novel with mystery and longing."
+            },
+            {
+                "title": "A Prince Who Waited",
+                "description": "Azmair's years of waiting for the earth-born princess give the romance its emotional weight."
+            },
+            {
+                "title": "Love Against the Tilism",
+                "description": "The magical law of Azmair's kingdom demands a price, and the lovers must decide what their love is worth."
+            },
+            {
+                "title": "Complete in 10 Episodes",
+                "description": "A full fantasy romance published one episode a day, perfect for readers who love royal magic and fated love."
+            }
+        ],
+        "sneakPeeks": [
+            {
+                "scene": "یہ سنگلاخ پہاڑوں کے دامن میں شاہی طرز کا بنا سبزرنگ خوبصورت محل کا انتہائی سرسبزوشاداب باغ تھا۔جہاں وہ خوبصورت نازک لہر سی دوشیزہ رنگ برنگے پھول پودوں کے عین وسط میں رکھے جادوئی جھولےپر بیٹھی نرم و ملائم پاؤوں کو نم گھاس پر دھیرے سے حرکت دیتی آسمانوں سے نکلتی روشنی دیکھ مسلسل کھلکھلارہی تھی۔۔روشن مسکراہٹ کے باعث دانتوں سے نکلتی  روشنی دورتک پھیل گئی تھی۔۔۔۔۔\n وہ خود کو ہواؤں میں محسوس کر،مُسرور سی جھوم جھوم اُٹھی تھی۔اور اسکے ساتھ ہی گویا باغ کی ہر شے ہی گنگنانے لگی تھی۔جادوئی جهولا اپنی جگہ سےاُڑتا ہوا پہاڑوں کی چوٹی پر جاٹھر اتھا۔۔۔اور سماعتوں میں ایک انوکھا اور پیارا سنگیت سُنائی دیا",
+                "sceneIsUrdu": true,
+                "caption": "The dream that changes everything",
+                "chapterReference": "Episode 1",
+                "order": 1
+            },
+            {
+                "scene": "وہ اس وقت اپنی سہیلی کے کمرے میں موجود اسکے گلے  میں بانہیں  ڈال کر بیٹھی تھی،جہاںوہ دلہن بنی کچھ ہی دیر میں رَخصت ہونے کو تھی۔۔۔\n\"یارا تم ہم کو چھوڑ کر اتنی دور آبسئ  ہو۔۔تم تو جانتی ہو  وادی میں ہمارا کوئی سہیلی بھی نہیں ہے۔۔\" وہ  ذرا دُکھی نظر آرہی تھی۔۔\n\"اہمم!یہ تو بڑا ہی گمبھیر مسئلہ ہے۔۔ماڑا تم ایسا کرو۔۔تم کسی اچھے سے بندے کو دیکھ کر اسکے ساتھ شادی منالو۔پھر وہ تمہارا دوست بھی بن جائیں گے۔۔\"وہ آنکھ دباتی شرارتی لہجے میں بولی تھی۔۔\n\n\"ہائے میرے  جیسی عجیب مخلوق کو تو صرف کوئی جن زاد  ہی  پسند کر سکتا ہے۔\"وہ شرارتی لہجے  میں گویا ہوئی تھی۔۔\n\n\"ہاہاہا!یہ تو پھر اور بھی اچھی بات ہے۔۔۔تم",
+                "sceneIsUrdu": true,
+                "caption": "Into the magical world",
+                "chapterReference": "Episode 4",
+                "order": 2
+            },
+            {
+                "scene": "یہ منظر  جن زادوں کے جادوئی  ملک \"آزمائشراز\" کا ہے جہاں اس وقت سبز محل میں بسنے والے شاہی خاندان کے اکلوتے وارث بادشاہ  فیروزہ اور ملکہ  ایلورین کی حکومت قائم تھی۔۔۔۔ یہ  دنیا دور آسمانوں کے پار بادلوں میں آباد تھی۔۔۔سبز محل میں ملکہ اور بادشاہ اپنی بوڑھی  ماں  ،اور   اپنے  دو بیٹوں  زہران اور آزمائیر کی ہمراہی میں رہائش پزیر تھے۔۔۔ بادشاہ سلامت کے گزر جانے کے بعد بڑی ملکہ اپنی  ناساز طبیعت کے باعث  اس سلطنت کی زمہ داری ،اپنے اکلوتے بیٹے کی بیوی ایلورین کے حوالے کر چکی تھیں۔۔۔  عوام اپنے کوئین اور کنگ سے کافی خوش تھی۔۔۔سبزمحل میں  بسنے والے سب ہی جن زادوں کی آنکھیں سبز رنگ تھیں۔۔ماسوائے",
+                "sceneIsUrdu": true,
+                "caption": "Love against the law of tilism",
+                "chapterReference": "Episode 8",
+                "order": 3
+            }
+        ],
+        "faqs": [
+            {
+                "question": "Who is the writer of Rooh-e-Tilismat?",
+                "answer": "Huma Qureshi is the writer of Rooh-e-Tilismat (روحِ طلسمات). You can read all its episodes free online on Huma Qureshi Novels."
+            },
+            {
+                "question": "Is Rooh-e-Tilismat complete?",
+                "answer": "Rooh-e-Tilismat is a complete novel published in 10 episodes. A new episode appears every day from 9 December 2026, and the final episode arrives on 18 December 2026."
+            },
+            {
+                "question": "How many chapters does Rooh-e-Tilismat have?",
+                "answer": "Rooh-e-Tilismat has 10 episodes with about 25,658 words in total. The estimated reading time is about 2 hours 10 minutes."
+            },
+            {
+                "question": "Who are the main characters of Rooh-e-Tilismat?",
+                "answer": "The main characters of Rooh-e-Tilismat are Princess Bela (Heroine) and Azmair (Hero), supported by Meesam Sahab, Princess Ayana, the King and the Queen."
+            },
+            {
+                "question": "What genre is Rooh-e-Tilismat?",
+                "answer": "Rooh-e-Tilismat is a fantasy romance Urdu novel set in royal palaces and a magical tilism-bound kingdom."
+            },
+            {
+                "question": "Where can I read Rooh-e-Tilismat online?",
+                "answer": "You can read Rooh-e-Tilismat online in Urdu on Huma Qureshi Novels, starting from Episode 1, with episodes listed in reading order on the novel page."
+            },
+            {
+                "question": "Is Rooh-e-Tilismat free to read?",
+                "answer": "Yes, all episodes of Rooh-e-Tilismat are free to read online on Huma Qureshi Novels."
+            }
+        ],
+        "numberofchapters": 10,
+        "featured": true,
+        "relatedSlugs": [
+            "haraa-junoon-long-episodic-novel",
+            "mohabbat-bazi-e-aakhir-updated-version-complete-novel-online-reading",
+            "dhoop-chaoon-sa-harjai-complete-urdu-novel-pdf"
+        ]
+    },
+
 };
