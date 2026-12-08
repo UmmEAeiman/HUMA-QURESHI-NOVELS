@@ -118,6 +118,12 @@ export default function TermsPage() {
               distribution of any content from this website is strictly prohibited. All rights are
               reserved by the author, Huma Qureshi.
             </LegalP>
+            <LegalP>
+              No other writer&rsquo;s work is published on this website without that
+              writer&rsquo;s written permission, and any such permission is recorded by the
+              website owner. Novel covers and artwork shown on this website are presented for
+              these books and may not be reused commercially without written permission.
+            </LegalP>
           </LegalSection>
 
           <LegalSection id="fiction" number={4} title="Fictional Disclaimer">
