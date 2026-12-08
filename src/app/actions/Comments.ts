@@ -2,6 +2,7 @@
 "use server";
 
 import { client } from "@/sanity/lib/client";
+import { revalidateTag } from "next/cache";
 
 
 export async function addCommentAction(novelId: string, name: string, commentText: string) {
@@ -9,7 +10,7 @@ export async function addCommentAction(novelId: string, name: string, commentTex
     _type: "comment",
     name,
     comment: commentText,
-    approved: false,
+    approved: true,
     _createdAt: new Date().toISOString(),
   });
 
@@ -18,6 +19,9 @@ export async function addCommentAction(novelId: string, name: string, commentTex
     .setIfMissing({ comment: [] })
     .append("comment", [{ _type: "reference", _ref: newComment._id }])
     .commit();
+
+  revalidateTag("episodes");
+  revalidateTag("novels");
 
   return newComment;
 }
