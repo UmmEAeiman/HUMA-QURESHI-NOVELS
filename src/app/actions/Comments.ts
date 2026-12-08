@@ -6,6 +6,11 @@ import { revalidateTag } from "next/cache";
 
 
 export async function addCommentAction(novelId: string, name: string, commentText: string) {
+  const links = (commentText.match(/https?:\/\/|www\./gi) || []).length;
+  if (links > 1 || commentText.length > 2000) {
+    throw new Error("Comment rejected by spam guard");
+  }
+
   const newComment = await client.create({
     _type: "comment",
     name,
