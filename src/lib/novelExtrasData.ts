@@ -765,11 +765,11 @@ export const NOVEL_EXTRAS: Record<string, any> = {
       },
       {
         "question": "Is Haraa Junoon complete?",
-        "answer": "Yes, Haraa Junoon is a complete Urdu novel with 50 chapters. You can read the full story from the first episode to the ending without waiting for new episodes."
+        "answer": "Yes, Haraa Junoon is a complete Urdu novel with 35 episodes. You can read the full story from the first episode to the ending without waiting for new episodes."
       },
       {
         "question": "How many chapters does Haraa Junoon have?",
-        "answer": "Haraa Junoon has 50 chapters with about 116,984 words in total. The estimated reading time is about 9 hours 45 minutes."
+        "answer": "Haraa Junoon has 35 episodes with about 116,984 words in total. The estimated reading time is about 9 hours 45 minutes."
       },
       {
         "question": "Who are the main characters of Haraa Junoon?",
