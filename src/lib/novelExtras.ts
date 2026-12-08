@@ -1,13 +1,8 @@
-import { NOVEL_EXTRAS } from "./novelExtrasData";
-import { LOCAL_COVERS } from "./covers";
 
 /**
- * Code-side fallback for novel page content.
- *
- * Sanity is the long-term home for this content (see
- * sanity-novel-fields-patch.json), but until the fields are filled there,
- * these extras fill the blanks so novel pages are never empty. A non-empty
- * Sanity value always wins over the fallback.
+ * Novel page content comes from Sanity only (migrated 2026-12-08).
+ * New novels need no code change: fill the novelparent fields in Sanity.
+ * This helper only repairs legacy author-note mapping and text direction.
  */
 
 const URDU_RE = /[\u0600-\u06FF]/;
@@ -115,7 +110,6 @@ function hasItems(value: any): boolean {
 export function withNovelExtras(novel: any): any {
   if (!novel) return novel;
   const slug: string | undefined = novel.slug?.current || novel.slug;
-  const x: any = slug ? (NOVEL_EXTRAS as Record<string, any>)[slug] : undefined;
   const n: any = { ...novel };
 
   // Transitional legacy mapping: author notes still live in the legacy
@@ -152,57 +146,6 @@ export function withNovelExtras(novel: any): any {
         : p,
     );
   }
-
-  if (!x) return n;
-
-  n.titleLocalized = fillLocalized(n.titleLocalized, x.titleLocalized);
-  n.tagline = fillStr(n.tagline, x.tagline);
-  n.language = fillStr(n.language, x.language);
-  n.novelstatus = fillStr(n.novelstatus, x.novelstatus);
-  n.shortdescription = fillStr(n.shortdescription, x.shortdescription);
-  n.seotitle = fillStr(n.seotitle, x.seotitle);
-  n.seodescription = fillStr(n.seodescription, x.seodescription);
-  n.contentwarning = fillStr(n.contentwarning, x.contentwarning);
-  n.onlinereadingintro = fillStr(n.onlinereadingintro, x.onlinereadingintro);
-  n.characterintro = fillStr(n.characterintro, x.characterintro);
-  n.readerhighlightintro = fillStr(n.readerhighlightintro, x.readerhighlightintro);
-  n.readingtime = fillStr(n.readingtime, x.readingtime);
-  n.lastupdated = fillStr(n.lastupdated, x.lastupdated);
-  n.coverImageAlt = fillStr(n.coverImageAlt, x.coverImageAlt);
-  n.summary = fillLocalized(n.summary, x.summary);
-  n.storyIntroduction = fillLocalized(n.storyIntroduction, x.storyIntroduction);
-  n.importantNote = fillLocalized(n.importantNote, x.importantNote);
-  n.downloadInstructions = fillLocalized(n.downloadInstructions, x.downloadInstructions);
-
-  if (!hasItems(n.aboutnovel) && x.aboutNovelUr) {
-    n.aboutnovel = blocksFromText(x.aboutNovelUr);
-  }
-  if (!hasItems(n.noveldescription) && x.novelDescriptionUr) {
-    n.noveldescription = blocksFromText(x.novelDescriptionUr);
-  }
-  if (!hasItems(n.mainCharacters) && !hasItems(n.sideCharacters) && hasItems(x.characters)) {
-    const isLead = (c: any) => /hero|heroine|lead|protagonist/i.test(c.role || "");
-    n.mainCharacters = x.characters.filter(isLead);
-    n.sideCharacters = x.characters.filter((c: any) => !isLead(c));
-    if (!hasItems(n.mainCharacters)) {
-      n.mainCharacters = x.characters;
-      n.sideCharacters = [];
-    }
-  }
-  if (!hasItems(n.themes) && hasItems(x.themes)) n.themes = x.themes;
-  if (!hasItems(n.readerhighlights) && hasItems(x.readerhighlights)) {
-    n.readerhighlights = x.readerhighlights;
-  }
-  if (!hasItems(n.sneakPeeks) && hasItems(x.sneakPeeks)) {
-    const cover = slug && LOCAL_COVERS[slug] ? `/covers/${slug}.jpg` : undefined;
-    n.sneakPeeks = x.sneakPeeks.map((p: any) => ({ imageUrl: cover, ...p }));
-  }
-  if (!hasItems(n.faqs) && hasItems(x.faqs)) n.faqs = x.faqs;
-  if (n.numberofchapters === undefined || n.numberofchapters === null) {
-    n.numberofchapters = x.numberofchapters;
-  }
-  if (n.featured === undefined || n.featured === null) n.featured = x.featured;
-  if (hasItems(x.relatedSlugs)) n.relatedSlugs = x.relatedSlugs;
 
   return n;
 }
