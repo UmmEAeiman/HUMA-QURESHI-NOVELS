@@ -8,7 +8,7 @@ interface ReactionsProps {
 
 const REACTIONS = [
   { key: "like", label: "Like", emoji: "👍", color: "#746044" },
-  { key: "heart", label: "Love", emoji: "❤️", color: "#A48750" },
+  { key: "love", label: "Love", emoji: "❤️", color: "#A48750" },
   { key: "wow", label: "Wow", emoji: "😮", color: "#A48750" },
   { key: "sad", label: "Sad", emoji: "😢", color: "#625D54" },
   { key: "fire", label: "Fire", emoji: "🔥", color: "#746044" },
@@ -118,7 +118,12 @@ export default function Reactions({ slug }: ReactionsProps) {
     setCounts(nextCounts);
     setUserReacted(nextChoice);
     saveLocal(slug, nextCounts, nextChoice);
-    sync(key, removing ? -1 : 1);
+    if (removing) {
+      sync(key, -1);
+    } else {
+      if (previous) sync(previous, -1);
+      sync(key, 1);
+    }
   }
 
   if (!loaded) {
