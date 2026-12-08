@@ -1,3 +1,1 @@
-# Auto deploy test
-
-Cloudflare Workers Builds connected on 2026-12-08. This file only tests that a GitHub push deploys the site automatically.
+Auto-deploy test file. Last rebuild trigger: 2026-12-08 evening (cache refresh after chapter count and comment fixes).
