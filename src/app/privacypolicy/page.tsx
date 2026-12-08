@@ -176,14 +176,14 @@ export default function PrivacyPolicyPage() {
 
           <LegalSection id="google-adsense" number={6} title="Google AdSense and Advertising">
             <LegalP>
-              This website displays advertising served by Google AdSense. Advertising keeps our
-              novels free to read for everyone.
+              This website may display advertising served by Google AdSense. Advertising keeps
+              our novels free to read for everyone.
             </LegalP>
             <LegalP>
-              Google and third-party vendors, including Google AdSense, use cookies — including the
-              DoubleClick DART cookie — to serve ads based on your prior visits to this or other
-              websites. Google&rsquo;s use of advertising cookies enables it and its partners to
-              serve ads to you based on your visit to our site and/or other sites on the internet.
+              Google and third-party vendors, including Google AdSense, use cookies to serve ads
+              based on your prior visits to this or other websites. Google&rsquo;s use of
+              advertising cookies enables it and its partners to serve ads to you based on your
+              visit to our site and/or other sites on the internet.
             </LegalP>
             <LegalList
               items={[
