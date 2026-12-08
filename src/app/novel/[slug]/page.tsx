@@ -40,7 +40,7 @@ async function getNovel(slug: string) {
     writer->{writername,_id,writerslug,writerbio,writerbiofull,writercardimageurl,"writerimage":writerimage.asset->url,sociallinks[]{_key,label,url}},
     "seoImage": seoImage.asset->url,noIndex,seotitle,seodescription,
     relatednovels[]->{_id,title,"banner": coalesce(bannerImage.asset->url, banner),slug,novelreleasedate,noveldescription,shortdescription,summary,seodescription,tagline,genre->{genrename},writer->{writername}},
-    "comment": *[_type == "comment" && references(^._id) && approved != false] | order(_createdAt asc){name,_id,comment,_createdAt}
+    "comment": *[_type == "comment" && _id in ^.comment[]._ref && approved != false] | order(_createdAt asc){name,_id,comment,_createdAt}
   }`;
   const novel = await client.fetch<any>(query, { slug }, { next: { revalidate: 86400, tags: ["novels", "episodes"] } });
   return withNovelExtras(novel);
