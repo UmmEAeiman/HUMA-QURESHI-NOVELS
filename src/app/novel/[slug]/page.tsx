@@ -34,7 +34,7 @@ async function getNovel(slug: string) {
     pdfAvailability,downloadInstructions,
     downloadfile{asset->{url,size,originalFilename,extension}},
     downloadtitle,downloadformat,downloadsize,externaldownloadurl,downloadbuttonlabel,
-    "sneakPeeks": sneakPeeks[]{_key, "imageUrl": image.asset->url, scene, sceneIsUrdu, caption, chapterReference, order},
+    "sneakPeeks": sneakPeeks[]{_key, "imageUrl": coalesce(image.asset->url, imageUrl), scene, sceneIsUrdu, caption, chapterReference, order},
     genre->{genrename,_id},
     additionalgenres[]->{genrename,_id},
     writer->{writername,_id,writerslug,writerbio,writerbiofull,writercardimageurl,"writerimage":writerimage.asset->url,sociallinks[]{_key,label,url}},
