@@ -5,7 +5,7 @@ export const dataset =
   process.env.NEXT_PUBLIC_SANITY_DATASET || 'production'
 
 export const projectId =
-  process.env.NEXT_PUBLIC_SANITY_PROJECT_ID || '92mgyrwt'
+  process.env.NEXT_PUBLIC_SANITY_PROJECT_ID || 'c03qeg7d'
 
 function assertValue<T>(v: T | undefined, errorMessage: string): T {
   if (v === undefined) {
