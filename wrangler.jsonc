@@ -32,6 +32,12 @@
 			// and replace this id (free tier, no card).
 			"binding": "NEXT_INC_CACHE_KV",
 			"id": "b0ec1ca5913c410680e493e418b7642d"
+		},
+		{
+			// OpenNext tag cache: makes revalidateTag clear cached Sanity
+			// fetches so daily episode releases appear without a redeploy.
+			"binding": "NEXT_TAG_CACHE_KV",
+			"id": "59a776c841c14a4c9ef9e1a5d8ce39fb"
 		}
 	]
 ,
