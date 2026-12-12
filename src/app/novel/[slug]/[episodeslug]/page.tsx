@@ -4,6 +4,7 @@ import { client } from "@/sanity/lib/client";
 import { getTestimonials } from "@/lib/sanity/queries";
 import { absoluteUrl, SITE_NAME } from "@/lib/seo";
 import { absoluteCoverForSlug } from "@/lib/covers";
+import { sortEpisodesInReadingOrder } from "@/lib/episodeOrder";
 import EpisodePageClient from "./EpisodePageClient";
 import ReviewMarquee from "@/app/components/ReviewMarquee";
 
@@ -18,11 +19,13 @@ async function getEpisode(slug: string, episodeslug: string) {
 type EpisodeSibling = { name: string; slug: string };
 
 async function getEpisodeSiblings(slug: string, episodeslug: string): Promise<{ prev: EpisodeSibling | null; next: EpisodeSibling | null }> {
-  const episodes = await client.fetch<{ name: string; episodeSlug: string }[]>(
-    `*[_type == "novel" && novelparent->slug.current == $slug && novelparent->writer->writername == "Huma Qureshi" && defined(episodeslug.current) && (!defined(episodereleasedate) || episodereleasedate <= now())] | order(episodereleasedate asc, _createdAt asc) { name, "episodeSlug": episodeslug.current }`,
+  const fetched = await client.fetch<{ name: string; episodeSlug: string; episodereleasedate?: string }[]>(
+    `*[_type == "novel" && novelparent->slug.current == $slug && novelparent->writer->writername == "Huma Qureshi" && defined(episodeslug.current) && (!defined(episodereleasedate) || episodereleasedate <= now())] { name, "episodeSlug": episodeslug.current, episodereleasedate }`,
     { slug },
     { next: { revalidate: 86400, tags: ["episodes", "novels"] } }
   );
+  // Prev/next follow episode numbers, not release or creation order.
+  const episodes = sortEpisodesInReadingOrder(fetched);
   const idx = episodes.findIndex((e) => e.episodeSlug === episodeslug);
   if (idx === -1) return { prev: null, next: null };
   return {

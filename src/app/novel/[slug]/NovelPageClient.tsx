@@ -38,6 +38,7 @@ import { client } from "@/sanity/lib/client";
 import { formatSafeDate, isValidUrl, resolveSummary } from "@/lib/seo";
 import { coverForSlug } from "@/lib/covers";
 import { blocksPlainText, isUrduText, scriptIsUrdu } from "@/lib/novelExtras";
+import { sortEpisodesInReadingOrder } from "@/lib/episodeOrder";
 
 type EpisodeItem = { name: string; episodereleasedate: string; episodeteaser: string; episodeslug: { current: string } };
 type CommentItem = { _id: string; name: string; comment: string; _createdAt: string };
@@ -89,7 +90,7 @@ export default function NovelPageClient({ novel: initialNovel, episodes: initial
     const query = `*[_type == "novel" && references($id) && (!defined(episodereleasedate) || episodereleasedate <= now())] | order(_createdAt asc) [$start...$end] {name, episodeslug, _id, episodeteaser, episodereleasedate}`;
     try {
       const next = await client.fetch<EpisodeItem[]>(query, { id: novel._id, start: page * limit, end: (page + 1) * limit });
-      setEpisodes((old) => [...old, ...next]);
+      setEpisodes((old) => sortEpisodesInReadingOrder([...old, ...next]));
       setHasMore(next.length === limit);
       setPage((p) => p + 1);
     } finally { setLoadingMore(false); }

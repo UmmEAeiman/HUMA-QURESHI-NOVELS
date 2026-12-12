@@ -5,6 +5,7 @@ import { getNovelsByWriter, getTestimonials } from "@/lib/sanity/queries";
 import { absoluteUrl, cleanDescription, SITE_NAME } from "@/lib/seo";
 import { absoluteCoverForSlug, LOCAL_COVERS } from "@/lib/covers";
 import { withNovelExtras } from "@/lib/novelExtras";
+import { sortEpisodesInReadingOrder } from "@/lib/episodeOrder";
 import { faqJsonLd } from "@/app/components/novelPage/Faqs";
 import NovelPageClient from "./NovelPageClient";
 import Breadcrumbs from "@/app/components/ui/Breadcrumbs";
@@ -146,8 +147,11 @@ export default async function Page({ params }: Props) {
   // curated episodes array on the novel document can be partial, so fall
   // back to (or top up from) the full query whenever it is longer.
   const allEpisodes = await getEpisodes(novel._id);
-  const episodes =
-    allEpisodes.length > selectedEpisodes.length ? allEpisodes : selectedEpisodes;
+  // Reading order is episode number ascending (1, 2, 3, ...), never
+  // Sanity creation order, which can be scrambled.
+  const episodes = sortEpisodesInReadingOrder<any>(
+    allEpisodes.length > selectedEpisodes.length ? allEpisodes : selectedEpisodes,
+  );
   const hasMoreEpisodes = false;
   const views = await getNovelViews(novel._id);
 
