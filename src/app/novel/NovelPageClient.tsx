@@ -37,6 +37,7 @@ type CardItem = {
   format: string;
   size: string;
   hasYoutube: boolean;
+  isShortStory: boolean;
   searchText: string;
 };
 
@@ -77,6 +78,7 @@ function buildCard(item: any): CardItem | null {
     format: isPdf ? item.downloadformat || "" : "",
     size: isPdf ? item.downloadsize || "" : "",
     hasYoutube: Boolean(item.youtubeurl && String(item.youtubeurl).trim()),
+    isShortStory: Boolean(item.isShortStory),
     searchText: [item.title, item.titleLocalized?.en, item.titleLocalized?.ur]
       .filter(Boolean)
       .join(" ")
@@ -91,7 +93,7 @@ function matchesType(item: CardItem, type: string) {
     case "Complete":
       return item.kind === "pdf";
     case "Short Story":
-      return item.kind === "novel" && item.title.toLowerCase().includes("short story");
+      return item.kind === "novel" && (item.isShortStory || item.slug.includes("short-story"));
     case "Audio Books":
       return item.hasYoutube;
     default:

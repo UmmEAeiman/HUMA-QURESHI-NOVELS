@@ -17,7 +17,7 @@ export default function AuthorNote({
       <h3 className="heading-stylish text-3xl lg:text-4xl font-bold mb-3 text-start">
         Author's Note
       </h3>
-      <div dir={dir}>
+      <div dir={dir} lang={dir === "rtl" ? "ur" : "en"}>
         <p>{note}</p>
       </div>
     </div>

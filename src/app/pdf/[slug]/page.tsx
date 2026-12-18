@@ -106,7 +106,7 @@ function formatDate(value?: string) {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const pdf = await getPdf(slug);
-  if (!pdf) return { title: `PDF not found | ${SITE_NAME}` };
+  if (!pdf) return { title: `PDF not found | ${SITE_NAME}`, robots: { index: false, follow: true } };
   const baseDescription = pdf.seodescription || cleanDescription(pdf.pdfshortdescription || pdf.pdfdescription, `Read ${pdf.title} by ${pdf.writer?.writername || "the author"} on ${SITE_NAME}.`);
   const description = /pdf/i.test(baseDescription)
     ? baseDescription

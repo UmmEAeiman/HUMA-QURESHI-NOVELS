@@ -19,10 +19,26 @@ import { withPdfExtras } from "@/lib/pdfExtras";
 export const revalidate = 86400;
 
 export const metadata: Metadata = {
-  title: "Read Urdu Novels Online Free",
+  title: { absolute: "Huma Qureshi Novels | Read Original Urdu Novels Online Free" },
   description:
     "Read original Urdu novels, episodic stories and complete PDF books by Huma Qureshi - free online, or download the PDF to read offline.",
   alternates: { canonical: SITE_URL },
+  openGraph: {
+    type: "website",
+    siteName: "Huma Qureshi Novels",
+    url: SITE_URL,
+    title: "Huma Qureshi Novels | Read Original Urdu Novels Online Free",
+    description:
+      "Read original Urdu novels, episodic stories and complete PDF books by Huma Qureshi - free online, or download the PDF to read offline.",
+    images: [{ url: "/icon.png", width: 512, height: 512, alt: "Huma Qureshi Novels" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Huma Qureshi Novels | Read Original Urdu Novels Online Free",
+    description:
+      "Read original Urdu novels, episodic stories and complete PDF books by Huma Qureshi - free online, or download the PDF to read offline.",
+    images: ["/icon.png"],
+  },
 };
 
 async function getHomeContent() {

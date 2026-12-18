@@ -61,6 +61,7 @@ export default async function Page() {
         accent="Writing for me is not just talent — it is an emotion, a voice, and a lifelong craft."
         actions={[
           { label: "Read My Novels", href: "/novel" },
+          { label: "Author Profile", href: "/writer/huma-qureshi" as never },
           { label: "Get in Touch", href: "/contact" },
         ]}
       />

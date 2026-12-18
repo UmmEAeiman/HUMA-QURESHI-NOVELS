@@ -23,7 +23,7 @@ type ButtonAsButton = CommonProps &
   };
 
 const base =
-  "inline-flex items-center justify-center gap-2 font-bold rounded-full transition-all duration-200 active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 disabled:opacity-50 disabled:cursor-not-allowed";
+  "inline-flex min-h-[44px] items-center justify-center gap-2 font-bold rounded-full transition-all duration-200 active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 disabled:opacity-50 disabled:cursor-not-allowed";
 
 const variants: Record<Variant, string> = {
   primary: "bg-brand text-cream hover:bg-brand-dark shadow-md",

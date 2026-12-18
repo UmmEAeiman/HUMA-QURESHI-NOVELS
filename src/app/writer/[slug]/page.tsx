@@ -16,7 +16,7 @@ type Props = { params: Promise<{ slug: string }> };
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const writer = await getWriterBySlug(slug);
-  if (!writer) return { title: "Author not found | Huma Qureshi Novels" };
+  if (!writer) return { title: "Author not found | Huma Qureshi Novels", robots: { index: false, follow: true } };
   const settings = await getSiteSettings();
   const baseDescription =
     writer.writerbio ||
@@ -42,6 +42,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       url,
       type: "profile",
       images: image ? [{ url: image, alt: writer.writername }] : [],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: `${writer.writername} — Author`,
+      description,
+      images: image ? [image] : [],
     },
   };
 }

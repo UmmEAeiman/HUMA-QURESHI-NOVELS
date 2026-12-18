@@ -37,7 +37,7 @@ async function getEpisodeSiblings(slug: string, episodeslug: string): Promise<{ 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug, episodeslug } = await params;
   const episode = await getEpisode(slug, episodeslug);
-  if (!episode) return { title: `Episode not found | ${SITE_NAME}` };
+  if (!episode) return { title: `Episode not found | ${SITE_NAME}`, robots: { index: false, follow: true } };
   const title = `${episode.novelparent?.title} — ${episode.name}`;
   // Unique description per episode (teaser first, then opening lines of the
   // episode text) instead of one templated sentence repeated site-wide.

@@ -50,7 +50,7 @@ export default function NovelDescription({
       <h3 className="heading-stylish text-3xl lg:text-4xl font-bold mb-3 text-start">
         {title}
       </h3>
-      <div dir={dir}>
+      <div dir={dir} lang={dir === "rtl" ? "ur" : "en"}>
         <PortableText value={descText} components={portableTextComponents} />
       </div>
       {/* <p>{descText}</p> */}
