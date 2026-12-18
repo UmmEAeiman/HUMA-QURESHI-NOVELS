@@ -18,9 +18,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const writer = await getWriterBySlug(slug);
   if (!writer) return { title: "Author not found | Huma Qureshi Novels" };
   const settings = await getSiteSettings();
-  const description =
+  const baseDescription =
     writer.writerbio ||
     `Read Urdu novels and short stories by ${writer.writername} on ${SITE_NAME}.`;
+  const description =
+    baseDescription.length < 140
+      ? `${baseDescription} Read her complete Urdu novels and short stories free online.`
+      : baseDescription;
   const url = absoluteUrl(`/writer/${slug}`);
   const image = settings.authorImage || writer.writerimage || writer.writercardimageurl;
   const hasBooks = (writer.novelCount ?? 0) + (writer.pdfCount ?? 0) > 0;

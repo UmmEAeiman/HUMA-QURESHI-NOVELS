@@ -174,6 +174,18 @@ export default async function Page() {
         </div>
       </section>
 
+      {/* Contact guidance in Urdu for readers */}
+      <section aria-label="Contact guidance in Urdu" className="mx-auto w-full max-w-5xl">
+        <div className="flex flex-col gap-4 rounded-3xl border border-line bg-surface p-6 shadow-sm lg:p-8">
+          <h2 className="font-urdu text-2xl font-extrabold leading-[2] text-brand" dir="rtl" lang="ur">
+            رابطہ کریں
+          </h2>
+          <p className="font-urdu text-lg leading-[2.2] text-muted" dir="rtl" lang="ur">
+            اگر آپ کسی ناول یا قسط کے بارے میں لکھنا چاہتے ہیں تو پیغام میں ناول کا نام اور قسط کا نمبر ضرور لکھیں تاکہ میں صحیح کہانی تک جلدی پہنچ سکوں۔ پسندیدہ منظر، کردار کے بارے میں رائے، کہانی کے انجام پر سوال یا اگلی قسط کی درخواست، سب کا خیر مقدم ہے۔ پیشہ ورانہ رابطے کے لیے اپنا مختصر تعارف، کام کی تفصیل اور وقت ضرور بتائیں۔ میں ہر پیغام خود پڑھتی ہوں اور عام طور پر چوبیس سے اڑتالیس گھنٹوں میں جواب دیتی ہوں۔
+          </p>
+        </div>
+      </section>
+
       {/* Social band */}
       <section aria-label="Social links" className="mx-auto w-full max-w-5xl">
         <div className="flex flex-col items-center gap-5 rounded-3xl border border-line bg-cream-soft p-6 text-center lg:p-8">

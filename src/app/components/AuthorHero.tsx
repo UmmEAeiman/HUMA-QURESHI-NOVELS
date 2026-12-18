@@ -105,6 +105,9 @@ export default function AuthorHero({
       onFocus={stop}
       onBlur={start}
     >
+      <h1 className="sr-only">
+        Huma Qureshi Novels: Original Urdu Novels by Huma Qureshi
+      </h1>
       <div className="relative overflow-hidden rounded-3xl bg-brand-deep shadow-2xl ring-1 ring-gold/20">
         {/* Full-bleed backdrop = current book cover, kept clearly visible */}
         {current.banner && (
@@ -175,15 +178,9 @@ export default function AuthorHero({
                     <span className="ui-eyebrow text-gold">Pakistani Urdu Fiction Writer</span>
                   )}
 
-                  {i === 0 ? (
-                    <h1 className="font-display text-4xl font-extrabold leading-[1.1] text-cream sm:text-5xl">
-                      {slide.title}
-                    </h1>
-                  ) : (
-                    <p className="font-display text-4xl font-extrabold leading-[1.1] text-cream sm:text-5xl">
-                      {slide.title}
-                    </p>
-                  )}
+                  <p className="font-display text-4xl font-extrabold leading-[1.1] text-cream sm:text-5xl">
+                    {slide.title}
+                  </p>
 
                   <p className="font-display text-xl font-semibold text-gold">
                     Huma Qureshi

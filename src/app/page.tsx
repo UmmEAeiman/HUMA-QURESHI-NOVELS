@@ -267,6 +267,21 @@ export default async function HomePage() {
         </section>
       )}
 
+      {/* WELCOME: website identity in Urdu for readers and search */}
+      <section id="welcome" className="py-12">
+        <Container size="wide">
+          <div className="mx-auto flex w-full max-w-4xl flex-col items-center gap-4 text-center">
+            <span className="ui-eyebrow">Welcome to Huma Qureshi Novels</span>
+            <h2 className="heading-stylish text-balance text-3xl font-extrabold leading-tight text-brand sm:text-4xl">
+              Original Urdu Novels by Huma Qureshi
+            </h2>
+            <p className="font-urdu text-lg leading-[2.2] text-muted" dir="rtl" lang="ur">
+              ہما قریشی ناولز میں خوش آمدید۔ یہ میری اپنی ویب سائٹ ہے جہاں آپ میرے لکھے ہوئے اصل اردو ناول، قسط وار کہانیاں اور مکمل مختصر کہانیاں مفت پڑھ سکتے ہیں۔ یہاں محبت، نکاح، خاندانی رشتوں، قربانی، معافی اور دل کو چھو لینے والے جذبات کی کہانیاں ملیں گی۔ ہر ناول کے تمام حصے ترتیب سے موجود ہیں تاکہ آپ پہلی قسط سے آخری قسط تک بغیر رکے پڑھ سکیں۔ اگر آپ کو جذباتی رومانوی کہانیاں پسند ہیں تو کسی بھی ناول سے آغاز کریں اور کہانی کے ساتھ جڑ جائیں۔ نئی قسطیں اور نئی کہانیاں یہاں باقاعدگی سے آتی رہتی ہیں، اس لیے پڑھنے کے لیے واپس آتے رہیں۔
+            </p>
+          </div>
+        </Container>
+      </section>
+
       {/* FEATURED NOVELS */}
       {featuredNovels.length > 0 && (
         <section id="featured" className="py-12">

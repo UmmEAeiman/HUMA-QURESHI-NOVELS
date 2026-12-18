@@ -107,12 +107,17 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const pdf = await getPdf(slug);
   if (!pdf) return { title: `PDF not found | ${SITE_NAME}` };
-  const description = pdf.seodescription || cleanDescription(pdf.pdfshortdescription || pdf.pdfdescription, `Read ${pdf.title} by ${pdf.writer?.writername || "the author"} on ${SITE_NAME}.`);
+  const baseDescription = pdf.seodescription || cleanDescription(pdf.pdfshortdescription || pdf.pdfdescription, `Read ${pdf.title} by ${pdf.writer?.writername || "the author"} on ${SITE_NAME}.`);
+  const description = /pdf/i.test(baseDescription)
+    ? baseDescription
+    : `${baseDescription} Download the complete PDF book free.`;
+  const baseTitle = pdf.seotitle || `${pdf.title} by ${pdf.writer?.writername || "Author"}`;
+  const pageTitle = /pdf/i.test(baseTitle) ? baseTitle : `${baseTitle} PDF Download`;
   const url = absoluteUrl(`/pdf/${pdf.slug?.current || slug}`);
   const socialImage = absoluteCoverForSlug(pdf.slug?.current || slug, pdf.banner);
   const socialIsLocalCover = Boolean(socialImage && socialImage.includes("/covers/"));
   return {
-    title: pdf.seotitle || `${pdf.title} by ${pdf.writer?.writername || "Author"}`,
+    title: pageTitle,
     description,
     alternates: { canonical: url },
     openGraph: {

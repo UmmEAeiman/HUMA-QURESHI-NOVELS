@@ -116,6 +116,19 @@ export default async function Page() {
         </div>
       </section>
 
+      {/* ABOUT IN URDU: author identity for Urdu readers */}
+      <section aria-labelledby="about-urdu-heading" className="mx-auto w-full max-w-5xl">
+        <div className={cardClass}>
+          <span className={eyebrow}>About in Urdu</span>
+          <h2 id="about-urdu-heading" className="font-urdu text-2xl font-extrabold leading-[2] text-brand" dir="rtl" lang="ur">
+            میرے بارے میں
+          </h2>
+          <p className="font-urdu text-lg leading-[2.2] text-tertiary" dir="rtl" lang="ur">
+            میرا نام ہما قریشی ہے اور میں پاکستان سے تعلق رکھنے والی اردو مصنفہ ہوں۔ میں نے لکھنا اس لیے شروع کیا کیونکہ کہانیاں میرے دل کی آواز ہیں۔ میرے ناولوں میں عام زندگی کے رشتے، عورت کے جذبات، خاندان کی عزت، محبت میں قربانی اور غلطی کے بعد معافی جیسے موضوعات ملتے ہیں۔ میں کوشش کرتی ہوں کہ ہر کردار اصل انسان لگے، اس کی خوشی، اس کا دکھ اور اس کی خاموشی پڑھنے والے کو محسوس ہو۔ اس ویب سائٹ پر میرے تمام ناول اور کہانیاں ایک ہی جگہ موجود ہیں تاکہ میرے قارئین کو ادھر ادھر تلاش نہ کرنا پڑے۔ آپ کا پڑھنا، آپ کی رائے اور آپ کی محبت ہی میری اصل طاقت ہے۔
+          </p>
+        </div>
+      </section>
+
       {/* ABOUT THE AUTHOR — image + story */}
       <section
         id="about-story"
