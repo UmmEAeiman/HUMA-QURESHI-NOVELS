@@ -149,7 +149,26 @@ export default function NovelPageClient({ novel: initialNovel, episodes: initial
       </section>
 
       {hasNewSummary ? (
-        <LocalizedTextSection value={novel.summary} heading="Summary" />
+        <>
+          {novel.summary?.ur && (
+            <LocalizedTextSection value={{ ur: novel.summary.ur }} heading="Summary" />
+          )}
+          {novel.summary?.en && (
+            <section aria-labelledby="english-overview-heading" className="py-2">
+              <div className="mb-3 px-4 sm:px-10">
+                <Heading name="English Overview" />
+              </div>
+              <p
+                id="english-overview-heading"
+                dir="ltr"
+                lang="en"
+                className="px-5 text-left text-[19px] leading-9 text-tertiary whitespace-pre-wrap break-words sm:px-10 lg:px-24"
+              >
+                {novel.summary.en}
+              </p>
+            </section>
+          )}
+        </>
       ) : novel.noveldescription ? (
         <NovelDescription descText={novel.noveldescription} font={descriptionIsUrdu ? "font-urdu" : ""} dir={descriptionIsUrdu ? "rtl" : "ltr"} />
       ) : fallbackSummary ? (

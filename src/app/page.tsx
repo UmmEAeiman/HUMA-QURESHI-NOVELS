@@ -282,6 +282,100 @@ export default async function HomePage() {
         </Container>
       </section>
 
+      {/* READER GUIDE: help new readers pick a novel by mood */}
+      <section id="reader-guide" className="border-y border-line bg-cream py-12">
+        <Container size="wide">
+          <div className="mx-auto flex w-full max-w-4xl flex-col items-center gap-4 text-center">
+            <span className="ui-eyebrow">New Reader Guide</span>
+            <h2 className="heading-stylish text-balance text-3xl font-extrabold leading-tight text-brand sm:text-4xl">
+              Which Novel Should You Read First?
+            </h2>
+            <p className="font-urdu text-lg leading-[2.2] text-muted" dir="rtl" lang="ur">
+              اگر آپ یہاں نئے ہیں تو اپنے موڈ کے حساب سے ناول چنیں۔ سسپنس چاہیے تو تھرلر پڑھیں، دل ہلکا کرنا ہے تو نرم رومانوی کہانی چنیں، اور اگر ایک ہی نشست میں مکمل کہانی ختم کرنی ہے تو مختصر کہانی سے آغاز کریں۔
+            </p>
+            <p className="text-[15px] leading-relaxed text-muted">
+              New here? Pick a story by your mood. Every novel below is written by Huma Qureshi and free to read online, episode by episode.
+            </p>
+          </div>
+          <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {[
+              {
+                mood: "Suspense and Thriller",
+                urdu: "سسپنس اور تھرلر کے شوقین قارئین کے لیے",
+                novels: [
+                  { title: "Mohabbat Bazi-e-Aakhir", slug: "mohabbat-bazi-e-aakhir-updated-version-complete-novel-online-reading" },
+                  { title: "Mehkti Hayat", slug: "mehkti-hayat-short-story" },
+                ],
+              },
+              {
+                mood: "Fantasy and Magic",
+                urdu: "جادو اور طلسم کی دنیا پسند کرنے والوں کے لیے",
+                novels: [
+                  { title: "Rooh-e-Tilismat", slug: "rooh-e-tilismat-complete-urdu-novel" },
+                ],
+              },
+              {
+                mood: "Revenge and Forced Nikah",
+                urdu: "انتقام اور زبردستی نکاح کی جذباتی کہانیاں",
+                novels: [
+                  { title: "Inteqam Hai Mohabbat", slug: "inteqam-hai-mohabbat-complete-urdu-novel" },
+                  { title: "Haraa Junoon", slug: "haraa-junoon-long-episodic-novel" },
+                ],
+              },
+              {
+                mood: "Complete Short Stories",
+                urdu: "ایک ہی نشست میں مکمل کہانی پڑھنے کے لیے",
+                novels: [
+                  { title: "Ghayal", slug: "ghayal-episodc-novel" },
+                  { title: "Meray Pass Tum Ho", slug: "meray-pass-tum-ho-short-story" },
+                  { title: "Mera Name Mohabbat", slug: "mera-name-mohabbat-short-story" },
+                ],
+              },
+              {
+                mood: "Long Family Sagas",
+                urdu: "لمبی خاندانی کہانیوں کے شوقین قارئین کے لیے",
+                novels: [
+                  { title: "Dhoop Chaoon Sa Harjai", slug: "dhoop-chaoon-sa-harjai-complete-urdu-novel-pdf" },
+                  { title: "Do Pal Ko Thera Ishq Ka Karwan", slug: "do-pal-ko-thera-ishq-ka-karwan-e-book-special-novel" },
+                ],
+              },
+              {
+                mood: "Soft Romance",
+                urdu: "نرم اور دل کو چھو لینے والی محبت کی کہانیاں",
+                novels: [
+                  { title: "Bheegi Si Hawa Ho Tum", slug: "bheegi-si-hawa-ho-tum-qurban-online-reading" },
+                  { title: "Rebellious Love", slug: "rebellious-love-episodic-novel" },
+                ],
+              },
+            ].map((group) => (
+              <article
+                key={group.mood}
+                className="flex flex-col gap-3 rounded-3xl border border-line bg-surface p-6 shadow-[0_2px_12px_rgba(41,40,36,0.06)] transition-all duration-300 hover:-translate-y-1 hover:border-gold/50"
+              >
+                <h3 className="font-display text-lg font-extrabold leading-snug text-brand">
+                  {group.mood}
+                </h3>
+                <p className="font-urdu text-base leading-[2] text-muted" dir="rtl" lang="ur">
+                  {group.urdu}
+                </p>
+                <ul className="mt-auto flex flex-col gap-2 border-t border-line pt-3">
+                  {group.novels.map((novel) => (
+                    <li key={novel.slug}>
+                      <Link
+                        href={`/novel/${novel.slug}`}
+                        className="text-sm font-bold text-gold-dark underline-offset-4 hover:underline"
+                      >
+                        {novel.title} &rarr;
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </article>
+            ))}
+          </div>
+        </Container>
+      </section>
+
       {/* FEATURED NOVELS */}
       {featuredNovels.length > 0 && (
         <section id="featured" className="py-12">
