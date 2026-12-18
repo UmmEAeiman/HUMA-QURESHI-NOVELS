@@ -190,7 +190,7 @@ export default async function HomePage() {
   const stats = await client.fetch<{ novels: number; pdfs: number; genres: number }>(
     `{
       "novels": count(*[_type == "novelparent" && defined(novelreleasedate) && novelreleasedate <= now() && writer->writername == "Huma Qureshi"]),
-      "pdfs": count(*[_type == "pdf" && defined(pdfreleasedate) && pdfreleasedate <= now() && writer->writername == "Huma Qureshi"]),
+      "pdfs": count(*[_type == "pdf" && defined(pdfreleasedate) && pdfreleasedate <= now() && writer->writername == "Huma Qureshi" && !(slug.current in ["qurban-complete-pdf-novel-by-huma-qureshi", "rebellious-love-complete-pdf-novel", "mohabbat-bazi-e-aakhir-updated-version-complete-pdf-link"])]),
       "genres": count(*[_type == "genre" && count(*[_type in ["novelparent","pdf"] && references(^._id)]) > 0])
     }`
   );

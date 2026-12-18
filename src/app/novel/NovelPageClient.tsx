@@ -28,6 +28,7 @@ type CardItem = {
   date: string;
   timestamp: number;
   genre: string;
+  genres: string[];
   writer: string;
   summary: string;
   status: string;
@@ -69,6 +70,7 @@ function buildCard(item: any): CardItem | null {
     date: rawDate ? formatSafeDate(rawDate) : "",
     timestamp,
     genre: item.genre?.genrename || "",
+    genres: [item.genre?.genrename, ...(item.additionalgenres || []).map((g: any) => g?.genrename)].filter(Boolean),
     writer: item.writer?.writername || "",
     summary: (item.summary || "").trim(),
     status: isPdf ? "" : item.novelstatus || "",
@@ -144,8 +146,8 @@ export default function NovelPageClient({ initialNovels, genres, initialFilters 
     const map = new Map<string, number>();
     for (const genre of genres) map.set(genre, 0);
     for (const card of cards) {
-      if (card.genre && map.has(card.genre)) {
-        map.set(card.genre, (map.get(card.genre) || 0) + 1);
+      for (const genre of card.genres) {
+        if (map.has(genre)) map.set(genre, (map.get(genre) || 0) + 1);
       }
     }
     return genres
@@ -176,7 +178,7 @@ export default function NovelPageClient({ initialNovels, genres, initialFilters 
     }
 
     if (filters.genres.length > 0) {
-      result = result.filter((c) => filters.genres.includes(c.genre));
+      result = result.filter((c) => c.genres.some((g) => filters.genres.includes(g)));
     }
 
     if (filters.type) {

@@ -38,6 +38,7 @@ export async function getPaginatedNovels(page: number = 0, limit: number = 20) {
     youtubeurl,
     tags,
     genre->{genrename},
+    additionalgenres[]->{genrename},
     writer->{writername}
   }`;
 
