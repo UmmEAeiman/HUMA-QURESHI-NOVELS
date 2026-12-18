@@ -51,6 +51,40 @@ const nextConfig: NextConfig = {
     return [
       // PDF library merged into the unified "All Novels" page.
       { source: "/pdf", destination: "/novel", permanent: true },
+      // Duplicate PDF pages consolidated into their novel pages (same book,
+      // same PDF file): one primary page per novel for readers and AdSense.
+      {
+        source: "/pdf/qurban-complete-pdf-novel-by-huma-qureshi",
+        destination: "/novel/bheegi-si-hawa-ho-tum-qurban-online-reading",
+        permanent: true,
+      },
+      {
+        source: "/download/qurban-complete-pdf-novel-by-huma-qureshi",
+        destination: "/download/bheegi-si-hawa-ho-tum-qurban-online-reading",
+        permanent: true,
+      },
+      {
+        source: "/pdf/rebellious-love-complete-pdf-novel",
+        destination: "/novel/rebellious-love-episodic-novel",
+        permanent: true,
+      },
+      {
+        source: "/download/rebellious-love-complete-pdf-novel",
+        destination: "/download/rebellious-love-episodic-novel",
+        permanent: true,
+      },
+      {
+        source: "/pdf/mohabbat-bazi-e-aakhir-updated-version-complete-pdf-link",
+        destination:
+          "/novel/mohabbat-bazi-e-aakhir-updated-version-complete-novel-online-reading",
+        permanent: true,
+      },
+      {
+        source: "/download/mohabbat-bazi-e-aakhir-updated-version-complete-pdf-link",
+        destination:
+          "/download/mohabbat-bazi-e-aakhir-updated-version-complete-novel-online-reading",
+        permanent: true,
+      },
     ];
   },
   async headers() {

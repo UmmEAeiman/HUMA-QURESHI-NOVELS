@@ -117,6 +117,8 @@ export default function AuthorHero({
             alt=""
             aria-hidden="true"
             fill
+            priority
+            fetchPriority="high"
             sizes="100vw"
             className="scale-105 object-cover object-top opacity-90"
           />
@@ -178,7 +180,7 @@ export default function AuthorHero({
                     <span className="ui-eyebrow text-gold">Pakistani Urdu Fiction Writer</span>
                   )}
 
-                  <p className="font-display text-4xl font-extrabold leading-[1.1] text-cream sm:text-5xl">
+                  <p className="min-h-[2.2em] font-display text-4xl font-extrabold leading-[1.1] text-cream sm:text-5xl">
                     {slide.title}
                   </p>
 
@@ -187,12 +189,12 @@ export default function AuthorHero({
                   </p>
 
                   {slide.summary && (
-                    <p className="line-clamp-5 max-w-xl text-sm leading-7 font-medium text-cream/85 sm:text-base sm:leading-8">
+                    <p className="line-clamp-5 min-h-[8.75rem] max-w-xl text-sm leading-7 font-medium text-cream/85 sm:min-h-[10rem] sm:text-base sm:leading-8">
                       {slide.summary}
                     </p>
                   )}
 
-                  <div className="flex flex-wrap gap-3 pt-1">
+                  <div className="flex min-h-[3.25rem] flex-wrap gap-3 pt-1">
                     <Link
                       href={`/novel/${slide.slug}`}
                       className="inline-flex items-center gap-2 rounded-full border-2 border-gold px-7 py-3 text-sm font-bold text-gold transition-all duration-200 hover:bg-gold hover:text-brand-deep active:scale-95 sm:text-base"

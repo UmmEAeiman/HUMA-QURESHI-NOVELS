@@ -47,7 +47,7 @@ async function getHomeContent() {
     { next: { revalidate: 86400, tags: ["home", "novels", "episodes"] } },
   );
   const latestPdfs = await client.fetch<any[]>(
-    `*[_type == "pdf" && defined(pdfreleasedate) && pdfreleasedate <= now() && writer->writername == "Huma Qureshi"] | order(pdfreleasedate desc)[0...4] { _id, title, "banner": coalesce(bannerImage.asset->url, banner), slug, pdfreleasedate, pdfdescription, pdfshortdescription, seodescription, tagline, downloadformat, downloadsize, pdfnumberofpages, genre->{genrename}, writer->{writername} }`,
+    `*[_type == "pdf" && defined(pdfreleasedate) && pdfreleasedate <= now() && writer->writername == "Huma Qureshi" && !(slug.current in ["qurban-complete-pdf-novel-by-huma-qureshi", "rebellious-love-complete-pdf-novel", "mohabbat-bazi-e-aakhir-updated-version-complete-pdf-link"])] | order(pdfreleasedate desc)[0...4] { _id, title, "banner": coalesce(bannerImage.asset->url, banner), slug, pdfreleasedate, pdfdescription, pdfshortdescription, seodescription, tagline, downloadformat, downloadsize, pdfnumberofpages, genre->{genrename}, writer->{writername} }`,
     {},
     { next: { revalidate: 86400, tags: ["home", "novels", "episodes"] } },
   );
@@ -625,6 +625,9 @@ async function GenreSection() {
                   <img
                     src={g.genrecardimageurl}
                     alt={`${g.genrename} Urdu novels`}
+                    width={1000}
+                    height={1200}
+                    decoding="async"
                     className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
                     loading="lazy"
                   />

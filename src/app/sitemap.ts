@@ -13,7 +13,7 @@ async function getUrls() {
   }>(
     `{
       "novels": *[_type == "novelparent" && defined(slug.current) && writer->writername == "Huma Qureshi" && !coalesce(noIndex, false)] { slug, _updatedAt },
-      "pdfs": *[_type == "pdf" && defined(slug.current) && writer->writername == "Huma Qureshi"] { slug, _updatedAt },
+      "pdfs": *[_type == "pdf" && defined(slug.current) && writer->writername == "Huma Qureshi" && !(slug.current in ["qurban-complete-pdf-novel-by-huma-qureshi", "rebellious-love-complete-pdf-novel", "mohabbat-bazi-e-aakhir-updated-version-complete-pdf-link"])] { slug, _updatedAt },
       "writers": *[_type == "writer" && defined(writerslug.current) && (count(*[_type == "novelparent" && references(^._id)]) > 0 || count(*[_type == "pdf" && references(^._id)]) > 0)] { "slug": writerslug.current, _updatedAt }
     }`,
     {},

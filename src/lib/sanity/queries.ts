@@ -129,7 +129,7 @@ export async function getPaginatedPDFs(page: number = 0, limit: number = 20) {
   const endIndex = startIndex + limit;
 
   // Fetch PDFs with pagination
-  const pdfsQuery = `*[_type == "pdf" && (!defined(pdfreleasedate) || pdfreleasedate <= now()) && ${HUMA_WRITER_FILTER}] | order(_createdAt desc) [${startIndex}...${endIndex}] {
+  const pdfsQuery = `*[_type == "pdf" && (!defined(pdfreleasedate) || pdfreleasedate <= now()) && ${HUMA_WRITER_FILTER} && !(slug.current in ["qurban-complete-pdf-novel-by-huma-qureshi", "rebellious-love-complete-pdf-novel", "mohabbat-bazi-e-aakhir-updated-version-complete-pdf-link"])] | order(_createdAt desc) [${startIndex}...${endIndex}] {
     title,
     "banner": coalesce(bannerImage.asset->url, banner),
     _id,
@@ -167,7 +167,7 @@ export async function getPaginatedPDFs(page: number = 0, limit: number = 20) {
 }
 
 export async function getTotalPDFCount() {
-  const countQuery = `count(*[_type == "pdf" && defined(pdfreleasedate) && pdfreleasedate <= now() && ${HUMA_WRITER_FILTER}])`;
+  const countQuery = `count(*[_type == "pdf" && defined(pdfreleasedate) && pdfreleasedate <= now() && ${HUMA_WRITER_FILTER} && !(slug.current in ["qurban-complete-pdf-novel-by-huma-qureshi", "rebellious-love-complete-pdf-novel", "mohabbat-bazi-e-aakhir-updated-version-complete-pdf-link"])])`;
   const count = await client.fetch(countQuery);
   return count;
 }
