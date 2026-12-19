@@ -179,6 +179,27 @@ export default function NovelPageClient({ novel: initialNovel, episodes: initial
         />
       ) : null}
 
+      {slug === "mera-harjai-second-marriage-based" && (
+        <section aria-label="Note about this novel" className="py-2">
+          <div className="mx-4 sm:mx-10 lg:mx-24 rounded-2xl border border-secondary/40 bg-secondary/10 px-5 py-4">
+            <p dir="rtl" lang="ur" className="text-right text-[19px] leading-9 text-tertiary">
+              نوٹ: میرا ہرجائی، دھوپ چھاؤں سا ہرجائی کا مختصر ورژن ہے۔ مکمل اور تفصیلی کہانی پڑھنے کے لیے{" "}
+              <Link href="/novel/dhoop-chaoon-sa-harjai-complete-urdu-novel-pdf" className="underline font-semibold">
+                دھوپ چھاؤں سا ہرجائی
+              </Link>{" "}
+              پڑھیں۔
+            </p>
+            <p dir="ltr" lang="en" className="mt-2 text-left text-[17px] leading-8 text-tertiary">
+              Note: Mera Harjai is the short version of{" "}
+              <Link href="/novel/dhoop-chaoon-sa-harjai-complete-urdu-novel-pdf" className="underline font-semibold">
+                Dhoop Chaoon Sa Harjai
+              </Link>
+              . Read the complete, detailed novel there.
+            </p>
+          </div>
+        </section>
+      )}
+
       {(novel.storyIntroduction?.ur || novel.storyIntroduction?.en) && (
         <LocalizedTextSection
           value={novel.storyIntroduction}
