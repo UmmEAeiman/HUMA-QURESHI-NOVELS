@@ -4,7 +4,7 @@ import { usePathname } from "next/navigation";
 
 // AdSense Auto Ads must not run on low-value utility screens (download
 // steps, auth, dashboard, user pages, studio). Content pages keep ads.
-const ALLOWED = ["/novel", "/pdf", "/about", "/contact", "/writer", "/privacypolicy", "/terms"];
+const ALLOWED = ["/novel", "/pdf", "/about", "/writer"];
 
 export default function AdsenseScript({ publisherId }: { publisherId: string }) {
   const pathname = usePathname() || "/";
