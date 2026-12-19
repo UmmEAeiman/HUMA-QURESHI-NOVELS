@@ -155,6 +155,35 @@ export default async function Page({ params }: Props) {
   const hasMoreEpisodes = false;
   const views = await getNovelViews(novel._id);
 
+  // Reading time must reflect only the episodes readers can actually open.
+  // For an ongoing novel the stored readingtime covers the full planned
+  // story, so recompute it from the published episodes' text; it grows on
+  // its own as each scheduled episode goes live and the page revalidates.
+  const totalChapters = Number(novel.numberofchapters) || 0;
+  const isFullyPublished =
+    novel.novelstatus === "Completed" &&
+    (!totalChapters || episodes.length >= totalChapters);
+  if (episodes.length > 0 && !isFullyPublished) {
+    const publishedBodies = await client.fetch<{ body?: string }[]>(
+      `*[_type == "novel" && references($id) && (!defined(episodereleasedate) || episodereleasedate <= now())] { body }`,
+      { id: novel._id },
+      { next: { revalidate: 86400, tags: ["novels", "episodes"] } }
+    );
+    const publishedWords = (publishedBodies || []).reduce((sum, ep) => {
+      const text = typeof ep?.body === "string" ? ep.body.trim() : "";
+      return sum + (text ? text.split(/\s+/).length : 0);
+    }, 0);
+    if (publishedWords > 0) {
+      const minutes = Math.max(1, Math.round(publishedWords / 200));
+      const hours = Math.floor(minutes / 60);
+      const rest = minutes % 60;
+      const timeLabel = hours
+        ? `${hours} hour${hours > 1 ? "s" : ""}${rest ? ` ${rest} minutes` : ""}`
+        : `${minutes} minutes`;
+      novel.readingtime = `About ${timeLabel} (${publishedWords.toLocaleString("en-US")} words in ${episodes.length} published episode${episodes.length > 1 ? "s" : ""})`;
+    }
+  }
+
   const manualRelated = novel.relatednovels || [];
   let related = manualRelated;
   if (related.length === 0 && Array.isArray(novel.relatedSlugs) && novel.relatedSlugs.length > 0) {
