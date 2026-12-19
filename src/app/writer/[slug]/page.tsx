@@ -30,7 +30,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const hasBooks = (writer.novelCount ?? 0) + (writer.pdfCount ?? 0) > 0;
   const isThin = !hasBooks && !writer.writerbio && !writer.writerbiofull;
   return {
-    title: `${writer.writername} — Author`,
+    title: `${writer.writername}: Author`,
     description,
     alternates: { canonical: url },
     robots: isThin
@@ -93,9 +93,12 @@ export default async function Page({ params }: Props) {
           )}
           <div className="flex flex-col gap-3 text-center sm:text-start">
             <h1 className="text-3xl font-extrabold title-bright lg:text-4xl">{writer.writername}</h1>
-            {writer.writerbio && (
-              <p className="max-w-2xl leading-8 font-medium text-tertiary">{writer.writerbio}</p>
-            )}
+            <p className="max-w-2xl leading-8 font-medium text-tertiary">{writer.writerbio || `${writer.writername} is an Urdu novelist from Pakistan. This website publishes her original Urdu fiction, including complete novels, episodic stories and PDF books, free for readers to read online.`}</p>
+            <div className="flex flex-wrap justify-center gap-3 sm:justify-start">
+              <Link href="/about" className="rounded-full border-2 border-brand px-4 py-2 text-sm font-bold text-brand transition hover:bg-brand hover:text-white">About the Author</Link>
+              <Link href="/contact" className="rounded-full border-2 border-brand px-4 py-2 text-sm font-bold text-brand transition hover:bg-brand hover:text-white">Contact</Link>
+              <Link href="/novel" className="rounded-full border-2 border-brand px-4 py-2 text-sm font-bold text-brand transition hover:bg-brand hover:text-white">All Novels</Link>
+            </div>
             {writer.sociallinks && writer.sociallinks.length > 0 && (
               <div className="flex flex-wrap justify-center gap-3 sm:justify-start">
                 {writer.sociallinks.map((link: any) => (

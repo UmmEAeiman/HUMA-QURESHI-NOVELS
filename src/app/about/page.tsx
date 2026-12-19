@@ -191,10 +191,10 @@ export default async function Page() {
       <div className="mx-auto w-full max-w-5xl">
         <StatsBar
           items={[
-            { value: 10, label: "Full-Length Novels" },
-            { value: 10, label: "Short Novels & Afsanas" },
-            { value: 5, label: "Years Writing" },
-            { value: 5, label: "Genres Explored" },
+            { value: 14, label: "Novels & Stories" },
+            { value: 3, label: "PDF Books" },
+            { value: 176, label: "Published Episodes" },
+            { value: 4, label: "Genres" },
           ]}
         />
       </div>

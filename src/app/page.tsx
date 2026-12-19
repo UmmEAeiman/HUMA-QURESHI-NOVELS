@@ -44,7 +44,7 @@ export const metadata: Metadata = {
 async function getHomeContent() {
   // Split into smaller queries (and bounded lists) instead of one large
   // GROQ request: smaller responses are faster and more reliable.
-  const novelFields = `_id, title, "banner": coalesce(bannerImage.asset->url, banner), slug, novelreleasedate, novelstatus, isShortStory, noveldescription, shortdescription, summary, seodescription, tagline, "episodeCount": count(*[_type == "novel" && references(^._id)]), genre->{genrename}, writer->{writername}`;
+  const novelFields = `_id, title, "banner": coalesce(bannerImage.asset->url, banner), slug, novelreleasedate, novelstatus, isShortStory, noveldescription, shortdescription, summary, seodescription, tagline, "episodeCount": count(*[_type == "novel" && references(^._id) && (!defined(episodereleasedate) || episodereleasedate <= now())]), genre->{genrename}, writer->{writername}`;
   // Sequential on purpose: gentler on the Sanity CDN and more reliable
   // than six parallel requests; ISR caches the result for 5 minutes.
   const featuredNovels = await client.fetch<any[]>(

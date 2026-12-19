@@ -137,7 +137,7 @@ export default function NovelPageClient({ novel: initialNovel, episodes: initial
             <p className="px-4 py-1.5 rounded-full border border-secondary text-secondary text-base font-medium bg-secondary/10">Genre: {[novel.genre?.genrename, ...(novel.additionalgenres || []).map((g: any) => g?.genrename)].filter(Boolean).join(", ") || ""}</p>
             {novel.language && <p className="px-4 py-1.5 rounded-full border border-secondary text-secondary text-base font-medium bg-secondary/10">Language: {novel.language}</p>}
             {novel.novelstatus && <p className="px-4 py-1.5 rounded-full border border-secondary text-secondary text-base font-medium bg-secondary/10">Status: {novel.novelstatus}</p>}
-            {novel.numberofchapters ? <p className="px-4 py-1.5 rounded-full border border-secondary text-secondary text-base font-medium bg-secondary/10">Chapters: {novel.numberofchapters}</p> : null}
+            {novel.numberofchapters ? <p className="px-4 py-1.5 rounded-full border border-secondary text-secondary text-base font-medium bg-secondary/10">{episodes.length > 0 && episodes.length < novel.numberofchapters ? `Published Episodes: ${episodes.length} of ${novel.numberofchapters}` : `Chapters: ${novel.numberofchapters}`}</p> : null}
             {novel.readingtime && <p className="px-4 py-1.5 rounded-full border border-secondary text-secondary text-base font-medium bg-secondary/10">Reading Time: {novel.readingtime}</p>}
             {novel.novelreleasedate && <p className="px-4 py-1.5 rounded-full border border-secondary text-secondary text-base font-medium bg-secondary/10">Published: {formatSafeDate(novel.novelreleasedate)}</p>}
             <ViewsBadge views={views} />

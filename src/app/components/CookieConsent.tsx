@@ -127,8 +127,8 @@ function Row({
 export default function CookieConsent() {
   const [visible, setVisible] = useState(false);
   const [customizing, setCustomizing] = useState(false);
-  const [analytics, setAnalytics] = useState(true);
-  const [advertising, setAdvertising] = useState(true);
+  const [analytics, setAnalytics] = useState(false);
+  const [advertising, setAdvertising] = useState(false);
 
   useEffect(() => {
     const stored = readConsent();
@@ -140,8 +140,8 @@ export default function CookieConsent() {
 
     const reopen = () => {
       const current = readConsent();
-      setAnalytics(current ? current.analytics : true);
-      setAdvertising(current ? current.advertising : true);
+      setAnalytics(current ? current.analytics : false);
+      setAdvertising(current ? current.advertising : false);
       setCustomizing(Boolean(current));
       setVisible(true);
     };

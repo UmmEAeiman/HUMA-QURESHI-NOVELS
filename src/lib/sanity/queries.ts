@@ -45,7 +45,7 @@ export async function getPaginatedNovels(page: number = 0, limit: number = 20) {
   const novels = await optimizedClient.fetchWithTags(novelsQuery, [`novels-page-${page}`, 'novels']);
 
   // Fetch all episodes for calculating views
-  const episodesQuery = `*[_type == "novel"] {
+  const episodesQuery = `*[_type == "novel" && (!defined(episodereleasedate) || episodereleasedate <= now())] {
     _id,
     novelparent,
     views,
