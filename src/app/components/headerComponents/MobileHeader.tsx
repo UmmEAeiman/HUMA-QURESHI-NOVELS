@@ -60,9 +60,7 @@ export default function MobileHeader() {
         />
 
         <div
-          className={`flex items-center justify-between px-5 transition-all duration-300 ${
-            scrolled ? "py-1.5" : "py-2.5"
-          }`}
+          className="flex items-center justify-between px-5 py-2.5"
         >
           <Logo scrolled={scrolled} />
 

@@ -14,7 +14,7 @@ export default function Logo({ scrolled = false }: { scrolled?: boolean }) {
     >
       <span
         className={`flex items-center justify-center rounded-xl border border-gold/30 bg-white/5 transition-all duration-300 group-hover:border-gold/60 group-hover:bg-gold/10 ${
-          scrolled ? "h-10 w-10" : "h-12 w-12"
+          "h-12 w-12"
         }`}
       >
         <Image
@@ -24,7 +24,7 @@ export default function Logo({ scrolled = false }: { scrolled?: boolean }) {
           height={40}
           priority
           className={`object-contain transition-all duration-300 ${
-            scrolled ? "h-7 w-7" : "h-8 w-8"
+            "h-8 w-8"
           }`}
         />
       </span>

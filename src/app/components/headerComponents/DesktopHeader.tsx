@@ -35,9 +35,7 @@ export default function DesktopHeader() {
       />
 
       <div
-        className={`mx-auto flex w-full max-w-7xl items-center gap-8 px-5 transition-all duration-300 lg:px-10 ${
-          scrolled ? "py-2" : "py-3"
-        }`}
+        className="mx-auto flex w-full max-w-7xl items-center gap-8 px-5 py-3 lg:px-10"
       >
         <Logo scrolled={scrolled} />
 

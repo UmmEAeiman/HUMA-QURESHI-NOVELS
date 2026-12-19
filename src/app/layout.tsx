@@ -17,11 +17,11 @@ import { SITE_URL, SITE_NAME } from "@/lib/seo";
 
 const ADSENSE_ID = process.env.NEXT_PUBLIC_ADSENSE_PUBLISHER_ID || "";
 
-const inter = Inter({ subsets: ["latin"], variable: "--font-english" });
-const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
-const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"] });
-const nastaliq = Noto_Nastaliq_Urdu({ subsets: ["arabic"], weight: ["400", "700"], variable: "--font-urdu" });
-const playfair = Playfair_Display({ subsets: ["latin"], variable: "--font-heading" });
+const inter = Inter({ subsets: ["latin"], variable: "--font-english", display: "swap", preload: true });
+const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"], display: "optional", preload: false });
+const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"], display: "optional", preload: false });
+const nastaliq = Noto_Nastaliq_Urdu({ subsets: ["arabic"], weight: ["400", "700"], variable: "--font-urdu", display: "swap", preload: true });
+const playfair = Playfair_Display({ subsets: ["latin"], variable: "--font-heading", display: "swap", preload: true });
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
