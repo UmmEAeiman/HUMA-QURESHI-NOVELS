@@ -13,6 +13,22 @@ import ReviewMarquee from "@/app/components/ReviewMarquee";
 
 export const revalidate = 86400;
 
+// Prerender every novel page at build time so Cloudflare serves it from
+// the ISR cache instead of re-rendering in the Worker on every request
+// (free-plan CPU limit caused 503s under burst traffic). New novels not
+// in this list still render on demand (dynamicParams default) and then
+// cache; scheduled episodes appear via the daily revalidate call.
+export async function generateStaticParams() {
+  try {
+    const rows = await client.fetch<{ slug: string }[]>(
+      `*[_type == "novelparent" && defined(slug.current) && writer->writername == "Huma Qureshi"]{ "slug": slug.current }`
+    );
+    return rows.filter((r) => r.slug).map((r) => ({ slug: r.slug }));
+  } catch {
+    return [];
+  }
+}
+
 type Props = { params: Promise<{ slug: string }> };
 
 async function getNovel(slug: string) {

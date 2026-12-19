@@ -9,6 +9,19 @@ import { absoluteUrl, cleanDescription, resolveSummary, SITE_NAME } from "@/lib/
 import { absoluteCoverForSlug, coverForSlug } from "@/lib/covers";
 import RelatedContent from "@/app/components/RelatedContent";
 import NovelSpotlight from "@/app/components/NovelSpotlight";
+
+export const revalidate = 86400;
+
+export async function generateStaticParams() {
+  try {
+    const rows = await client.fetch<{ slug: string }[]>(
+      `*[_type in ["pdf", "novelparent"] && defined(slug.current) && writer->writername == "Huma Qureshi"]{ "slug": slug.current }`
+    );
+    return [...new Set(rows.map((r) => r.slug).filter(Boolean))].map((slug) => ({ slug }));
+  } catch {
+    return [];
+  }
+}
 import { blocksPlainText, scriptIsUrdu } from "@/lib/novelExtras";
 
 export async function generateMetadata({

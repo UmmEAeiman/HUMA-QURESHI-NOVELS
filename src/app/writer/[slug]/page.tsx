@@ -11,6 +11,18 @@ import Novel from "@/app/components/Cards/Novel";
 
 export const revalidate = 86400;
 
+export async function generateStaticParams() {
+  try {
+    const { client } = await import("@/sanity/lib/client");
+    const rows = await client.fetch<{ slug: string }[]>(
+      `*[_type == "writer" && defined(writerslug.current)]{ "slug": writerslug.current }`
+    );
+    return rows.filter((r) => r.slug).map((r) => ({ slug: r.slug }));
+  } catch {
+    return [];
+  }
+}
+
 type Props = { params: Promise<{ slug: string }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {

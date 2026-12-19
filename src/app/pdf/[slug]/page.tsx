@@ -29,6 +29,17 @@ import Faqs, { faqJsonLd } from "@/app/components/novelPage/Faqs";
 
 export const revalidate = 86400;
 
+export async function generateStaticParams() {
+  try {
+    const rows = await client.fetch<{ slug: string }[]>(
+      `*[_type == "pdf" && defined(slug.current) && writer->writername == "Huma Qureshi"]{ "slug": slug.current }`
+    );
+    return rows.filter((r) => r.slug).map((r) => ({ slug: r.slug }));
+  } catch {
+    return [];
+  }
+}
+
 type Props = { params: Promise<{ slug: string }> };
 
 async function getPdf(slug: string) {

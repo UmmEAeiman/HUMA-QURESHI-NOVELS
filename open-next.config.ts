@@ -19,4 +19,9 @@ import kvTagCache from "./node_modules/@opennextjs/cloudflare/dist/api/overrides
 export default defineCloudflareConfig({
   incrementalCache: kvIncrementalCache,
   tagCache: kvTagCache,
+  // Serve ISR-cached pages straight from the incremental cache without
+  // running the Next.js server in the Worker. This is the main guard
+  // against free-plan CPU-limit 503s when many readers/crawlers arrive
+  // together; revalidation still refreshes pages on schedule/webhook.
+  enableCacheInterception: true,
 });

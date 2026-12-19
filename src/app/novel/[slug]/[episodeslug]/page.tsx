@@ -9,6 +9,23 @@ import EpisodePageClient from "./EpisodePageClient";
 import ReviewMarquee from "@/app/components/ReviewMarquee";
 
 export const revalidate = 86400;
+
+// Prerender every RELEASED episode at build time so Cloudflare serves it
+// from the ISR cache instead of re-rendering in the Worker per request
+// (free-plan CPU limit caused 503s under burst traffic). Future scheduled
+// episodes are deliberately excluded here; when their release time comes
+// they render on demand (dynamicParams default), the daily revalidate
+// call refreshes the novel page, and the episode then caches like the rest.
+export async function generateStaticParams() {
+  try {
+    const rows = await client.fetch<{ slug: string; episodeslug: string }[]>(
+      `*[_type == "novel" && defined(episodeslug.current) && defined(novelparent->slug.current) && novelparent->writer->writername == "Huma Qureshi" && (!defined(episodereleasedate) || episodereleasedate <= now())]{ "slug": novelparent->slug.current, "episodeslug": episodeslug.current }`
+    );
+    return rows.filter((r) => r.slug && r.episodeslug);
+  } catch {
+    return [];
+  }
+}
 type Props = { params: Promise<{ slug: string; episodeslug: string }> };
 
 async function getEpisode(slug: string, episodeslug: string) {
