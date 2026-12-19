@@ -2,6 +2,9 @@
 
 html {
   max-width: 100vw;
+  /* Reserve the scrollbar track so content never jumps sideways when a
+     scrollbar appears or a dialog locks scrolling. */
+  scrollbar-gutter: stable;
 }
 
 a {

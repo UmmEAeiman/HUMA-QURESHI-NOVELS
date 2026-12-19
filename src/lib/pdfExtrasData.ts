@@ -58,7 +58,29 @@ export const PDF_EXTRAS: Record<string, any> = {
         "description": "Hidden truths, complicated relationships and unexpected revelations keep changing the direction of the story."
       }
     ],
-    "sneakPeeks": [],
+    "sneakPeeks": [
+      {
+        "scene": "”طوبی بیٹے صبح سے شام ہونے کو آئی ہے۔ آپ نیچے کب آئیں گی؟“ انہوں نے سوالیہ انداز میں پہلی سیڑھی سے ہی ہانک لگانے کے انداز میں پوچھا تھا۔\n\n”ہم بس آ ہی رہے تھے ممی!“ وہ کبوتروں کو چھت پر دانا چگتا دیکھ، اپنا کاٹن کا غرارہ سنبھالتی تیزی سے سیڑھیاں پھلانگتی نیچے آئی تھی۔",
+        "sceneIsUrdu": true,
+        "caption": "Tooba comes running down from the roof when her mother calls her.",
+        "chapterReference": "From the PDF, page 7",
+        "order": 1
+      },
+      {
+        "scene": "”یہ کیا طریقہ ہے بچے! سارا دن چھت پر گزارنا کیا اچھی لڑکیوں کو زیب دیتا ہے؟“ وہ خفا ہوئیں تو وہ لاڈ سے بانہیں گلے میں ڈال گئی۔\n\n”افف ہماری پیاری ممی! ہم کیا کریں اوپر چھت پر ہمارا پہلا پیار ہمارے کبوتر رہتے ہیں۔۔ تو ہم بھلا ان سے کیسے غفلت برت سکتے ہیں، ہم انہیں اکیلا تو نہیں چھوڑ سکتے ناں۔۔“ ماں کے گال پر بوسہ دیتی وہ شرارتی لہجے میں گویا ہوئی تھی۔",
+        "sceneIsUrdu": true,
+        "caption": "Tooba teases her mother about the pigeons she keeps on the roof.",
+        "chapterReference": "From the PDF, page 8",
+        "order": 2
+      },
+      {
+        "scene": "”تایا زاد کی شادی کی تیاریاں چل رہی ہیں مما۔۔۔ ہماری شادی کی نہیں۔“ اس نے شرارت سے لب دبائے تھے۔\n\n”آپ کے بھی ہم جلد ہاتھ پیلے کرنے کا ارادہ رکھتے ہیں۔“ وہ معنی خیزی سے بولیں تھیں۔\n\n”لیکن ہم تو ابھی اپنے بچوں کی شادی کریں گے۔“ اس کا اشارہ اپنی بلی کی طرف تھا۔ ماں کی بات کو ہمیشہ کی طرح ہوا میں اڑایا گیا تھا۔",
+        "sceneIsUrdu": true,
+        "caption": "Her mother hints at Tooba's own marriage, and Tooba laughs it off.",
+        "chapterReference": "From the PDF, page 9",
+        "order": 3
+      }
+    ],
     "downloadformat": "PDF",
     "downloadsize": "27.3 MB",
     "pdfnumberofpages": 880,
@@ -269,7 +291,29 @@ export const PDF_EXTRAS: Record<string, any> = {
         "description": "Conflict, pain, family pressures and unexpected circumstances test Sunbul's innocent love at every step."
       }
     ],
-    "sneakPeeks": [],
+    "sneakPeeks": [
+      {
+        "scene": "سنو!!! شایان خانزادہ کا لہجہ دھیمہ تھا مگر خاصہ سخت تھا۔\n\nجی۔۔ سنبل نے ہلکی سی آواز میں منمنا کر کہا۔۔\n\n”تقریب ختم ہوتے ہی فوراً کمرے میں جا کر اپنی تیاری کر لینا، ہمیں کل صبح ہی پانچ بجے شہر کے لئے نکلنا ہے۔۔“ تنے ہوئے تاثرات کے ساتھ کہا۔",
+        "sceneIsUrdu": true,
+        "caption": "Shayaan orders Sunbul to be ready to leave for the city at five in the morning.",
+        "chapterReference": "From the PDF, page 7",
+        "order": 1
+      },
+      {
+        "scene": "”اور ہاں!!! ام خانم (خان بیگم) پوچھیں تو کہہ دینا۔ کہ تمہارے امتحان ہونے والے ہیں۔ مزید یونیورسٹی سے چھٹیاں نہیں کر سکتیں۔“ سامنے دیکھتے ہوئے ایک اور حکم نامہ جاری ہوا تھا۔\n\n”پر میں نے تو پڑھائی چھوڑ۔۔۔“ ابھی اس کی بات ادھوری تھی۔",
+        "sceneIsUrdu": true,
+        "caption": "Shayaan tells Sunbul what to say to Khan Begum about her studies.",
+        "chapterReference": "From the PDF, page 8",
+        "order": 2
+      },
+      {
+        "scene": "”زیادہ دماغ چلانے کی ضرورت نہیں ہے جتنا کہا ہے بس اتنا کرو۔۔“ اس کا آگے سے بولنا اسے ہر گز پسند نہیں آیا تھا۔۔\n\n”پر یہ بات تو حویلی میں سب جانتے ہیں کہ میں پڑھائی چھوڑ چکی ہوں۔ پھر سب سوال کریں گے۔۔“ ہمت کر کے آخر بول ہی دیا تھا۔ جس پر مقابل کہ ماتھے پر بل پڑ گئے۔۔",
+        "sceneIsUrdu": true,
+        "caption": "Sunbul gathers courage and answers Shayaan back about the haveli.",
+        "chapterReference": "From the PDF, page 9",
+        "order": 3
+      }
+    ],
     "downloadformat": "PDF",
     "downloadsize": "2.9 MB",
     "pdfnumberofpages": 369,
@@ -600,7 +644,29 @@ export const PDF_EXTRAS: Record<string, any> = {
         "description": "Old wounds, new complications and unexpected circumstances stand between them and the happiness they once lost."
       }
     ],
-    "sneakPeeks": [],
+    "sneakPeeks": [
+      {
+        "scene": "”یہ آپ کیا کر رہے ہیں بابا!“ وہ اپنے باپ کو جابر بنا دیکھ آنسوؤں سے روتی پیروں میں آ بیٹھی تھی۔",
+        "sceneIsUrdu": true,
+        "caption": "She falls at her father's feet in tears, begging him to listen.",
+        "chapterReference": "From the PDF, page 14",
+        "order": 1
+      },
+      {
+        "scene": "”جب میں نے ایک بار کہ دیا بیٹے کے یہ شادی نہیں ہو سکتی۔۔ تو بار بار ایک ہی بحث میں وقت کیوں ضائع کر رہی ہیں۔“ وہ اپنی نازو پلی بیٹی کی آنکھ میں آنسو نہیں برداشت کر سکتے تھے مگر جو وہ چاہ رہی تھی۔۔ ایسا ممکن نہیں تھا۔",
+        "sceneIsUrdu": true,
+        "caption": "Her father refuses the marriage she is pleading for.",
+        "chapterReference": "From the PDF, page 15",
+        "order": 2
+      },
+      {
+        "scene": "”بابا پلیز! میں مر جاؤں گی۔۔ میں بہت محبت کرتی ہوں تابی سے۔“ وہ مسلسل ہچکیاں بھر رہی تھی۔\n\n”کوئی کسی کے لیے نہیں مرتا میرا بچہ! ویسے بھی ہم آپ کو بہت عرصہ پہلے ہی اپنے دوست کے بیٹے کے ساتھ منسوب کر چکے ہیں۔“",
+        "sceneIsUrdu": true,
+        "caption": "She confesses her love for Tabi, but her father has already promised her elsewhere.",
+        "chapterReference": "From the PDF, page 16",
+        "order": 3
+      }
+    ],
     "downloadformat": "PDF",
     "downloadsize": "61.8 MB",
     "pdfnumberofpages": 824,

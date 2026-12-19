@@ -191,7 +191,7 @@ export default async function HomePage() {
     `{
       "novels": count(*[_type == "novelparent" && defined(novelreleasedate) && novelreleasedate <= now() && writer->writername == "Huma Qureshi"]),
       "pdfs": count(*[_type == "pdf" && defined(pdfreleasedate) && pdfreleasedate <= now() && writer->writername == "Huma Qureshi" && !(slug.current in ["qurban-complete-pdf-novel-by-huma-qureshi", "rebellious-love-complete-pdf-novel", "mohabbat-bazi-e-aakhir-updated-version-complete-pdf-link"])]),
-      "genres": count(*[_type == "genre" && count(*[_type in ["novelparent","pdf"] && references(^._id)]) > 0])
+      "genres": count(*[_type == "genre" && count(*[((_type == "novelparent" && (!defined(novelreleasedate) || novelreleasedate <= now())) || (_type == "pdf" && (!defined(pdfreleasedate) || pdfreleasedate <= now()) && !(slug.current in ["qurban-complete-pdf-novel-by-huma-qureshi", "rebellious-love-complete-pdf-novel", "mohabbat-bazi-e-aakhir-updated-version-complete-pdf-link"]))) && writer->writername == "Huma Qureshi" && references(^._id)]) > 0])
     }`
   );
 
@@ -619,7 +619,7 @@ export default async function HomePage() {
 
 async function GenreSection() {
   const genreCardsAll = await client.fetch<any[]>(
-    `*[_type == "genre"] | order(genrename asc) { genrename, genreslug, genrecardimageurl, "count": count(*[_type in ["novelparent","pdf"] && references(^._id)]) }`
+    `*[_type == "genre"] | order(genrename asc) { genrename, genreslug, genrecardimageurl, "count": count(*[((_type == "novelparent" && (!defined(novelreleasedate) || novelreleasedate <= now())) || (_type == "pdf" && (!defined(pdfreleasedate) || pdfreleasedate <= now()) && !(slug.current in ["qurban-complete-pdf-novel-by-huma-qureshi", "rebellious-love-complete-pdf-novel", "mohabbat-bazi-e-aakhir-updated-version-complete-pdf-link"]))) && writer->writername == "Huma Qureshi" && references(^._id)]) }`
   );
   const genreCards = (genreCardsAll || []).filter((g: any) => (g.count || 0) > 0);
   if (!genreCards || genreCards.length === 0) return null;

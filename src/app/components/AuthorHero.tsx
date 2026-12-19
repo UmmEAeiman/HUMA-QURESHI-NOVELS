@@ -131,7 +131,9 @@ export default function AuthorHero({
         <div aria-hidden="true" className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-gold/60 to-transparent" />
 
         {/* Slides */}
-        <div className="relative">
+        {/* All slides share one grid cell, so the hero height is always the
+            tallest slide and autoplay never shifts the page below. */}
+        <div className="relative grid">
           {slides.map((slide, i) => {
             const active = i === index;
             return (
@@ -142,8 +144,8 @@ export default function AuthorHero({
                 aria-roledescription="slide"
                 aria-label={`${i + 1} of ${count}`}
                 className={`${
-                  active ? "relative" : "pointer-events-none absolute inset-0 opacity-0"
-                } grid gap-8 px-6 py-10 transition-opacity duration-700 sm:px-10 sm:py-12 lg:grid-cols-[1.1fr_1fr] lg:items-center lg:gap-14 lg:px-14 lg:py-16`}
+                  active ? "opacity-100" : "pointer-events-none opacity-0"
+                } col-start-1 row-start-1 grid gap-8 px-6 py-10 transition-opacity duration-700 sm:px-10 sm:py-12 lg:grid-cols-[1.1fr_1fr] lg:items-center lg:gap-14 lg:px-14 lg:py-16`}
               >
                 {/* Cover (portrait 5:6 to match novel cards) */}
                 <div className="order-1 flex justify-center lg:order-none lg:justify-start">
