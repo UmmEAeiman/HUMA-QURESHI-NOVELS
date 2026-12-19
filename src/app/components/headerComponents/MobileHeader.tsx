@@ -112,7 +112,7 @@ export default function MobileHeader() {
         id="mobile-nav"
         aria-label="Mobile"
         className={`fixed inset-y-0 right-0 z-50 flex w-[82%] max-w-[330px] flex-col border-l border-gold/20 bg-brand-deep px-6 pb-8 pt-24 shadow-2xl transition-transform duration-300 ease-in-out lg:hidden ${
-          menu ? "translate-x-0" : "translate-x-full"
+          menu ? "visible translate-x-0" : "invisible translate-x-full"
         }`}
       >
         <span className="ui-eyebrow text-gold">Menu</span>

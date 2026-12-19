@@ -138,6 +138,7 @@ export default function AuthorHero({
               <article
                 key={slide.id}
                 aria-hidden={!active}
+                inert={!active}
                 aria-roledescription="slide"
                 aria-label={`${i + 1} of ${count}`}
                 className={`${
@@ -238,19 +239,18 @@ export default function AuthorHero({
           {count > 1 && (
             <div className="flex items-center gap-3">
               {/* Dots */}
-              <div className="flex items-center gap-2" role="tablist" aria-label="Choose slide">
+              <div className="flex items-center gap-1" aria-label="Choose slide">
                 {slides.slice(0, DOTS_LIMIT).map((s, i) => (
                   <button
                     key={s.id}
                     type="button"
-                    role="tab"
-                    aria-selected={i === index}
+                    aria-current={i === index || undefined}
                     aria-label={`Go to slide ${i + 1}: ${s.title}`}
                     onClick={() => goTo(i)}
-                    className={`h-2.5 rounded-full transition-all duration-300 ${
-                      i === index ? "w-6 bg-gold" : "w-2.5 bg-cream/30 hover:bg-cream/50"
-                    }`}
-                  />
+                    className="flex h-11 min-w-11 items-center justify-center rounded-full"
+                  >
+                    <span aria-hidden="true" className={`block h-2.5 rounded-full transition-all duration-300 ${i === index ? "w-6 bg-gold" : "w-2.5 bg-cream/30"}`} />
+                  </button>
                 ))}
               </div>
               {/* Arrows */}

@@ -60,6 +60,7 @@ export default function Pagination({
         href={hrefFor(Math.max(1, current - 1))}
         aria-label="Previous page"
         aria-disabled={current === 1}
+        tabIndex={current === 1 ? -1 : undefined}
         className={`${linkBase} ${current === 1 ? disabled : ""}`}
       >
         ← Prev
@@ -95,6 +96,7 @@ export default function Pagination({
         href={hrefFor(Math.min(total, current + 1))}
         aria-label="Next page"
         aria-disabled={current === total}
+        tabIndex={current === total ? -1 : undefined}
         className={`${linkBase} ${current === total ? disabled : ""}`}
       >
         Next →

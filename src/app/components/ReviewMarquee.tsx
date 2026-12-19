@@ -82,9 +82,11 @@ export default function ReviewMarquee({
             {list.map((r, i) => (
               <ReviewCard key={r._id} review={r} index={i} />
             ))}
-            {list.map((r, i) => (
-              <ReviewCard key={`${r._id}-dup`} review={r} index={i} />
-            ))}
+            <div aria-hidden="true" className="contents">
+              {list.map((r, i) => (
+                <ReviewCard key={`${r._id}-dup`} review={r} index={i} />
+              ))}
+            </div>
           </div>
         </div>
       ) : (

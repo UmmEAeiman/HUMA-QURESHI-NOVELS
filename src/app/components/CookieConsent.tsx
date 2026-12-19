@@ -214,6 +214,13 @@ export default function CookieConsent() {
               >
                 Accept all
               </button>
+              <button
+                type="button"
+                onClick={() => save({ analytics: false, advertising: false })}
+                className="rounded-full border border-cream/25 px-6 py-2.5 text-sm font-bold text-cream transition hover:border-gold hover:text-gold active:scale-95"
+              >
+                Reject non-essential
+              </button>
             </div>
           </div>
         ) : (
