@@ -15,7 +15,7 @@ import { getSiteSettings } from "@/lib/sanity/siteSettings";
 import NewUploadAlert from "./components/NewUploadAlert";
 import { SITE_URL, SITE_NAME } from "@/lib/seo";
 
-const ADSENSE_ID = process.env.NEXT_PUBLIC_ADSENSE_PUBLISHER_ID || "";
+const ADSENSE_ID = "ca-pub-4519293743491300";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-english", display: "swap", preload: true });
 const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"], display: "optional", preload: false });
