@@ -89,7 +89,8 @@ export default async function Footer() {
               <Link href="/" className={linkClass}>Home</Link>
               <Link href="/novel" className={linkClass}>All Novels</Link>
               <Link href="/#featured" className={linkClass}>Featured</Link>
-              <Link href="/#genres" className={linkClass}>Genres</Link>
+              <Link href="/#genres" className={linkClass}>Genres</Link>              
+              <a href="https://blog.humaqureshinovels.com" className={linkClass}>Blog</a>
             </div>
           </nav>
 
