@@ -1,7 +1,6 @@
 "use client";
 
-import React, { createContext, useContext, useEffect, useState } from "react";
-import { useSession } from "next-auth/react";
+import React, { createContext, useContext } from "react";
 
 interface UserIdContextType {
   userId: string | null;
@@ -10,27 +9,12 @@ interface UserIdContextType {
 
 const UserIdContext = createContext<UserIdContextType | undefined>(undefined);
 
+// Login/premium are disabled on the public website. Keep the context API for
+// existing components, but do not call NextAuth: there is no session to load
+// and the disabled auth endpoint must not be requested on public pages.
 export function UserIdProvider({ children }: { children: React.ReactNode }) {
-  const { data: session, status } = useSession();
-  const [userId, setUserId] = useState<string | null>(null);
-  const [isLoading, setIsLoading] = useState(true);
-
-  useEffect(() => {
-    if (status === "loading") {
-      return;
-    }
-
-    if (session?.user?.id && session.user.paymentStatus === "completed") {
-      setUserId(session.user.id);
-    } else {
-      setUserId(null);
-    }
-
-    setIsLoading(false);
-  }, [session, status]);
-
   return (
-    <UserIdContext.Provider value={{ userId, isLoading }}>
+    <UserIdContext.Provider value={{ userId: null, isLoading: false }}>
       {children}
     </UserIdContext.Provider>
   );
