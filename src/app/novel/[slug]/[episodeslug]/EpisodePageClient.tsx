@@ -30,6 +30,7 @@ export default function EpisodePageClient({ episode, initialComments, prevEpisod
   const [commentName, setCommentName] = useState("");
   const [commentText, setCommentText] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [liveViews, setLiveViews] = useState<number>(episode.views || 0);
 
   // The full episode text is rendered on this single page so readers,
   // crawlers and ad reviewers all see the complete story in the
@@ -51,9 +52,18 @@ export default function EpisodePageClient({ episode, initialComments, prevEpisod
   useEffect(() => {
     if (!episode._id) return;
     const key = `viewed_${episode._id}`;
-    if (localStorage.getItem(key)) return;
-    fetch("/api/views", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ slug: episode._id }) }).catch(() => {});
+    if (localStorage.getItem(key)) {
+      fetch(`/api/views?id=${encodeURIComponent(episode._id)}`, { cache: "no-store" })
+        .then((res) => res.json())
+        .then((data) => { if (data?.success) setLiveViews(data.views); })
+        .catch(() => {});
+      return;
+    }
     localStorage.setItem(key, "true");
+    fetch("/api/views", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ slug: episode._id }) })
+      .then((res) => res.json())
+      .then((data) => { if (data?.success) setLiveViews(data.views); })
+      .catch(() => {});
   }, [episode._id]);
 
   // Track reading achievements (episodes read + novel completion)
@@ -114,7 +124,7 @@ export default function EpisodePageClient({ episode, initialComments, prevEpisod
           <p className="px-4 py-1.5 rounded-full border border-secondary text-secondary text-base font-medium bg-secondary/10">Written by: {episode.writer?.writername || ""}</p>
           <p className="px-4 py-1.5 rounded-full border border-secondary text-secondary text-base font-medium bg-secondary/10">Genre: {episode.genre?.genrename || ""}</p>
           {formatDate(episode.episodereleasedate) && <p className="px-4 py-1.5 rounded-full border border-secondary text-secondary text-base font-medium bg-secondary/10">Published: {formatDate(episode.episodereleasedate)}</p>}
-          <ViewsBadge views={episode.views} />
+          <ViewsBadge views={liveViews} />
         </div>
         <div className="rounded-2xl overflow-hidden border border-secondary/30 shadow-2xl">
           <Image src={heroForSlug(novelSlug, episode.novelparent?.banner || defaultBanner)} alt={`${episode.novelparent?.title || "Novel"} banner`} width={0} height={0} sizes="(max-width: 1024px) 100vw, 900px" priority quality={85} style={{ width: "100%", height: "auto" }} />
